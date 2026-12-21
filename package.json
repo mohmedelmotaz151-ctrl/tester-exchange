@@ -1,0 +1,11 @@
+{
+  "name": "tester-exchange",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "منصة عربية لتبادل اختبار التطبيقات بالنقاط",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}
