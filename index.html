@@ -38,8 +38,8 @@ h2{font-size:27px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.grid2{grid-template-columns:1fr}}
 label{display:block;font-weight:600;margin:12px 0 5px}
-input,textarea{width:100%;padding:11px 13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
-input:focus,textarea:focus{outline:2px solid #99f6e4;border-color:var(--brand)}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid #99f6e4;border-color:var(--brand)}
 .btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:10px;padding:11px 22px;background:var(--brand);color:#fff;transition:.15s}
 .btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.blue{background:var(--brand2)}.btn.ghost{background:#eef2f7;color:var(--ink)}.btn.danger{background:var(--bad)}.btn.small{padding:6px 14px;font-size:14px;border-radius:8px}
@@ -61,17 +61,26 @@ table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1p
 .email{direction:ltr;unicode-bidi:embed;font-size:14px}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);background:#fff}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wallet-pill{background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:999px;padding:4px 14px;font-weight:700}
+.paid-card{border:2px solid var(--accent);background:linear-gradient(180deg,#fffbeb,#fff)}
+.reward-tag{display:inline-block;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;border-radius:999px;padding:2px 14px;font-weight:800}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.pkg{border:1.5px solid var(--line);border-radius:14px;padding:18px;text-align:center;background:#fff}
+.pkg .pts{font-size:30px;font-weight:800;color:var(--brand)}.pkg .price{font-size:19px;font-weight:700;margin:4px 0 12px}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px 16px;margin:14px 0}
+.check-row{display:flex;gap:10px;align-items:center;margin:14px 0 4px}.check-row input{width:auto}
+.admin-card{border:2px solid var(--brand2)}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><span data-i18n="logo1">تبادل</span> <span data-i18n="logo2">المختبِرين</span></a>
   <nav>
-    <a href="#market" data-i18n="navMarket">سوق التطبيقات</a><a href="#publish" data-i18n="navPublish">انشر تطبيقك</a><a href="#myapps" data-i18n="navMyApps">تطبيقاتي</a>
+    <a href="#earn" data-i18n="navEarn">💰 اكسب المال</a><a href="#market" data-i18n="navMarket">سوق التطبيقات</a><a href="#buy" data-i18n="navBuy">شراء النقاط</a><a href="#wallet" data-i18n="navWallet">محفظتي</a><a href="#publish" data-i18n="navPublish">انشر تطبيقك</a><a href="#myapps" data-i18n="navMyApps">تطبيقاتي</a>
     <a href="#myjoins" data-i18n="navMyJoins">اختباراتي</a><a href="#ledger" data-i18n="navLedger">سجل النقاط</a><a href="#leaders" data-i18n="navLeaders">أفضل المختبِرين</a>
   </nav>
   <div class="spacer"></div>
-  <span id="pointsPill" class="points-pill hidden"></span>
+  <span id="pointsPill" class="points-pill hidden"></span><span id="walletPill" class="wallet-pill hidden"></span>
   <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language / تغيير اللغة">🌐 EN</button>
   <button id="logoutBtn" class="btn ghost small hidden" data-i18n="logout">تسجيل الخروج</button>
 </div></header>
@@ -79,7 +88,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
 <div class="hero" id="top"><div class="wrap">
   <h1 data-i18n="heroTitle">اختبر تطبيقات غيرك… واجعلهم يختبرون تطبيقك</h1>
   <p data-i18n="heroText">منصة عربية للمطوّرين لتبادل اختبار التطبيقات بنظام نقاط عادل: كل اختبار مؤكد يكسبك 10 نقاط، وكل مختبِر تطلبه لتطبيقك يكلفك 10 نقاط.</p>
-  <div class="badges"><span class="badge" data-i18n="badge1">🎁 50 نقطة عند التسجيل</span><span class="badge" data-i18n="badge2">🧪 10 نقاط لكل اختبار مؤكد</span><span class="badge" data-i18n="badge3">📅 نقطة حضور يومي حتى 14 يومًا</span></div>
+  <div class="badges"><span class="badge" data-i18n="badge1">🎁 50 نقطة عند التسجيل</span><span class="badge" data-i18n="badge2">🧪 10 نقاط لكل اختبار مؤكد</span><span class="badge" data-i18n="badge3">📅 نقطة حضور يومي حتى 14 يومًا</span><span class="badge" data-i18n="badge4">💰 تطبيقات مدفوعة بمكافآت قابلة للسحب</span></div>
 </div></div>
 
 <main class="wrap">
@@ -125,6 +134,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
     </div>
   </section>
 
+  <section id="earn">
+    <h2 data-i18n="earnTitle">💰 اكسب المال — تطبيقات مدفوعة</h2>
+    <p class="sub" data-i18n="earnSub">أصحاب هذه التطبيقات يدفعون مكافأة مالية لكل مختبِر مؤكد، تُضاف إلى محفظتك مع 10 نقاط، وتستطيع طلب سحبها عند بلوغ 50 ريالًا.</p>
+    <div id="earnList" class="grid"></div>
+  </section>
+
   <section id="market">
     <h2 data-i18n="marketTitle">سوق التطبيقات</h2>
     <p class="sub" data-i18n="marketSub">تطبيقات تحتاج مختبِرين الآن. انضم لاختبار تطبيق ليظهر لك رابط الاختبار، واكسب 10 نقاط عند تأكيد صاحبه.</p>
@@ -139,9 +154,71 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
       <label for="appDesc" data-i18n="appDescLabel">وصف مختصر وما تريد اختباره</label><textarea id="appDesc" rows="3" maxlength="1000" data-i18n-ph="appDescPh" placeholder="اشرح للمختبِرين ما الذي تريد تجربته والانتباه إليه"></textarea>
       <label for="appUrl" data-i18n="testUrlLabel">رابط الاختبار</label><input id="appUrl" type="url" required dir="ltr" placeholder="https://play.google.com/apps/testing/...">
       <label for="appSeats" data-i18n="seatsLabel">عدد المختبِرين المطلوب</label><input id="appSeats" type="number" min="1" max="100" value="5" required>
+      <div class="check-row"><input id="appPaid" type="checkbox"><label for="appPaid" style="margin:0" data-i18n="paidLabel">تطبيق مدفوع: أعرضه في قسم «اكسب المال» وأدفع مكافأة لكل مختبِر مؤكد</label></div>
+      <div id="rewardRow" class="hidden">
+        <label for="appReward" data-i18n="rewardLabel">مكافأة المختبِر الواحد (ريال، بحد أدنى 5)</label>
+        <input id="appReward" type="number" min="5" max="1000" step="0.5" value="5">
+        <p class="meta" data-i18n="rewardNote">يُحجز إجمالي المكافآت من رصيد محفظتك عند النشر، وتسترد مكافآت المقاعد الفارغة عند الإغلاق. اشحن محفظتك أولًا من قسم المحفظة إن لم يكن لديك رصيد.</p>
+      </div>
       <p class="meta" id="costInfo"></p>
       <button class="btn" type="submit" data-i18n="publishBtn">نشر التطبيق في السوق</button>
     </form>
+  </section>
+
+  <div class="grid2">
+    <section id="buy">
+      <h2 data-i18n="buyTitle">شراء النقاط</h2>
+      <p class="sub" data-i18n="buySub">اشترِ نقاطًا لتنشر تطبيقك لمختبِرين أكثر دون انتظار كسبها بالاختبار.</p>
+      <div class="card">
+        <div class="pkg-grid" id="pkgGrid"></div>
+        <div class="note" data-i18n="buyNote">الدفع يدوي حاليًا: إنشاء الطلب ليس دفعًا مكتملًا. ادفع مبلغ الباقة للإدارة بالطريقة المتفق عليها، وستُضاف النقاط إلى حسابك بعد تأكيد الإدارة استلام الدفع. لا يوجد دفع فوري أو تلقائي.</div>
+        <h3 data-i18n="myOrdersTitle">طلبات شرائي</h3>
+        <div id="myOrdersList"></div>
+      </div>
+    </section>
+    <section id="wallet">
+      <h2 data-i18n="walletTitle">محفظتي</h2>
+      <p class="sub" data-i18n="walletSub">أرباحك من التطبيقات المدفوعة، وشحن الرصيد لنشر تطبيقات مدفوعة، وطلبات السحب.</p>
+      <div class="card">
+        <p style="font-size:20px;margin:0"><span data-i18n="walletBalance">رصيد المحفظة</span>: <b id="walletBalance">—</b></p>
+        <form id="topupForm">
+          <label for="topupAmount" data-i18n="topupLabel">شحن المحفظة (ريال، بحد أدنى 25)</label>
+          <input id="topupAmount" type="number" min="25" max="10000" step="1" value="50" required>
+          <p class="meta" data-i18n="topupNote">الشحن يدوي: أنشئ الطلب ثم ادفع للإدارة، ويُضاف الرصيد بعد تأكيدها استلام الدفع.</p>
+          <button class="btn blue" type="submit" data-i18n="topupBtn">إنشاء طلب شحن</button>
+        </form>
+        <div id="myWalletOrdersList"></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <form id="withdrawForm">
+          <label for="withdrawAmount" data-i18n="withdrawLabel">طلب سحب (ريال، بحد أدنى 50)</label>
+          <input id="withdrawAmount" type="number" min="50" step="0.01" required>
+          <label for="withdrawMethod" data-i18n="withdrawMethodLabel">وسيلة الاستلام</label>
+          <select id="withdrawMethod">
+            <option value="paypal" data-i18n="methodPaypal">PayPal</option>
+            <option value="bank" data-i18n="methodBank">تحويل بنكي (آيبان)</option>
+            <option value="wallet" data-i18n="methodWallet">محفظة إلكترونية</option>
+          </select>
+          <label for="withdrawDetails" data-i18n="withdrawDetailsLabel">بيانات الاستلام</label>
+          <input id="withdrawDetails" maxlength="500" required data-i18n-ph="withdrawDetailsPh" placeholder="بريد PayPal أو الآيبان أو رقم المحفظة">
+          <p class="meta" data-i18n="withdrawNote">يُحجز المبلغ من محفظتك فور إنشاء الطلب، وتعالجه الإدارة يدويًا بعد المراجعة. لا يوجد دفع فوري، وإن رُفض الطلب عاد المبلغ لمحفظتك.</p>
+          <button class="btn" type="submit" data-i18n="withdrawBtn">إنشاء طلب سحب</button>
+        </form>
+        <h3 data-i18n="myWithdrawalsTitle">طلبات سحبي</h3>
+        <div id="myWithdrawalsList"></div>
+        <h3 data-i18n="walletLedgerTitle">سجل حركات المحفظة</h3>
+        <div id="walletLedgerList"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="adminSection" class="hidden">
+    <h2 data-i18n="adminTitle">لوحة الإدارة</h2>
+    <p class="sub" data-i18n="adminSub">اعتمد طلبات شراء النقاط وشحن المحفظة بعد التأكد من استلام الدفع فعليًا، واعتمد طلبات السحب بعد تحويل المبلغ للمستخدم يدويًا خارج النظام.</p>
+    <div class="card admin-card">
+      <h3 data-i18n="adminOrdersTitle">طلبات شراء نقاط معلقة</h3><div id="adminOrdersList"></div>
+      <h3 data-i18n="adminWalletOrdersTitle">طلبات شحن محفظة معلقة</h3><div id="adminWalletOrdersList"></div>
+      <h3 data-i18n="adminWithdrawalsTitle">طلبات سحب معلقة</h3><div id="adminWithdrawalsList"></div>
+    </div>
   </section>
 
   <section id="myapps">
@@ -192,7 +269,7 @@ const I18N = {
     myJoinsTitle:'اختباراتي', myJoinsSub:'التطبيقات التي انضممت لاختبارها وحالة كل طلب.', ledgerTitle:'سجل نقاطي', ledgerSub:'كل حركة نقاط في حسابك.', leadersTitle:'أفضل المختبِرين', leadersSub:'مرتبون بعدد الاختبارات المؤكدة ثم النقاط.',
     stepsTitle:'خطوات اختبار ناجح', stepsSub:'لتحصل على التأكيد والنقاط دون مشاكل:',
     step1:'<b>انضم أولًا</b><br>ينضم بريدك لطلب الاختبار ويراه صاحب التطبيق.', step2:'<b>افتح رابط الاختبار</b><br>بعد إضافتك لقائمة المختبِرين، ثبّت التطبيق من الرابط الرسمي.', step3:'<b>جرّب بجدية</b><br>استخدم الميزات الأساسية واترك التطبيق مثبتًا طوال فترة الاختبار المطلوبة.', step4:'<b>اكسب نقاطك</b><br>يؤكد صاحب التطبيق اختبارك فتُضاف 10 نقاط لحسابك فورًا.',
-    footer:'تبادل المختبِرين — مجتمع مطوّرين يتبادلون اختبار التطبيقات بالنقاط. النقاط داخل المنصة فقط وليست مالًا.',
+    footer:'تبادل المختبِرين — مجتمع مطوّرين يتبادلون اختبار التطبيقات بالنقاط والمكافآت. النقاط داخل المنصة فقط، وأرباح المحفظة تُسحب بعد اعتماد الإدارة يدويًا.',
     points:'⭐ {n} نقطة', hello:'أهلًا {name} — رصيدك {n} نقطة', daily:'حضورك اليومي: {total} من {max} يوم', dailyDone:' — سجلت حضور اليوم ✓',
     checkinFull:'أكملت 14 يوم حضور 🎉', checkinDone:'حضور اليوم مسجل ✓', checkinBtn:'📅 تسجيل حضور اليوم (+1)',
     marketEmpty:'لا تطبيقات في السوق بعد. كن أول من ينشر تطبيقه بعد التسجيل!', yourApp:'تطبيقك', manageTesters:'إدارة المختبِرين', openTest:'فتح رابط الاختبار', rejectedBefore:'رُفض طلبك سابقًا', rejoin:'الانضمام مجددًا', full:'اكتملت المقاعد', joinBtn:'الانضمام للاختبار (+10 عند التأكيد)',
@@ -206,7 +283,33 @@ const I18N = {
     cost:'التكلفة: {cost} نقطة ({seats} مختبِر × 10)', costBalance:' — رصيدك الحالي {n} نقطة', costLogin:' — سجّل الدخول للنشر',
     loginFirstPublish:'سجّل الدخول أولًا لنشر تطبيقك', loginFirstJoin:'سجّل الدخول أولًا للانضمام للاختبار', genericError:'حدث خطأ، حاول مرة أخرى',
     armConfirm:'اضغط زر التأكيد مجددًا: سيحصل المختبِر على 10 نقاط', armReject:'اضغط زر الرفض مجددًا: سيتحرر المقعد لمختبِر آخر', armClose:'اضغط زر الإغلاق مجددًا: ستسترد نقاط المقاعد الفارغة',
-    stOpen:'مفتوح', stClosed:'مغلق', stPending:'بانتظار التأكيد', stConfirmed:'مؤكد ✓', stRejected:'مرفوض'
+    stOpen:'مفتوح', stClosed:'مغلق', stPending:'بانتظار التأكيد', stConfirmed:'مؤكد ✓', stRejected:'مرفوض',
+    navEarn:'💰 اكسب المال', navBuy:'شراء النقاط', navWallet:'محفظتي', badge4:'💰 تطبيقات مدفوعة بمكافآت قابلة للسحب',
+    earnTitle:'💰 اكسب المال — تطبيقات مدفوعة', earnSub:'أصحاب هذه التطبيقات يدفعون مكافأة مالية لكل مختبِر مؤكد، تُضاف إلى محفظتك مع 10 نقاط، وتستطيع طلب سحبها عند بلوغ 50 ريالًا.',
+    earnEmpty:'لا تطبيقات مدفوعة الآن. عد لاحقًا أو تصفح سوق التطبيقات العادي.',
+    rewardEach:'💰 مكافأة {n} ريال + 10 نقاط عند التأكيد', joinPaidBtn:'الانضمام للاختبار المدفوع',
+    paidLabel:'تطبيق مدفوع: أعرضه في قسم «اكسب المال» وأدفع مكافأة لكل مختبِر مؤكد',
+    rewardLabel:'مكافأة المختبِر الواحد (ريال، بحد أدنى 5)',
+    rewardNote:'يُحجز إجمالي المكافآت من رصيد محفظتك عند النشر، وتسترد مكافآت المقاعد الفارغة عند الإغلاق. اشحن محفظتك أولًا من قسم المحفظة إن لم يكن لديك رصيد.',
+    costPaid:' + حجز مكافآت {total} ريال من محفظتك (رصيدها {bal} ريال)',
+    buyTitle:'شراء النقاط', buySub:'اشترِ نقاطًا لتنشر تطبيقك لمختبِرين أكثر دون انتظار كسبها بالاختبار.',
+    buyNote:'الدفع يدوي حاليًا: إنشاء الطلب ليس دفعًا مكتملًا. ادفع مبلغ الباقة للإدارة بالطريقة المتفق عليها، وستُضاف النقاط إلى حسابك بعد تأكيد الإدارة استلام الدفع. لا يوجد دفع فوري أو تلقائي.',
+    pkgPoints:'{n} نقطة', pkgPrice:'{n} ريال', buyBtn:'طلب شراء', myOrdersTitle:'طلبات شرائي', ordersEmpty:'لا طلبات شراء بعد.',
+    walletTitle:'محفظتي', walletSub:'أرباحك من التطبيقات المدفوعة، وشحن الرصيد لنشر تطبيقات مدفوعة، وطلبات السحب.',
+    walletBalance:'رصيد المحفظة', sarUnit:'ريال',
+    topupLabel:'شحن المحفظة (ريال، بحد أدنى 25)', topupNote:'الشحن يدوي: أنشئ الطلب ثم ادفع للإدارة، ويُضاف الرصيد بعد تأكيدها استلام الدفع.', topupBtn:'إنشاء طلب شحن',
+    myWalletOrdersTitle:'طلبات شحني', walletOrdersEmpty:'لا طلبات شحن بعد.',
+    withdrawLabel:'طلب سحب (ريال، بحد أدنى 50)', withdrawMethodLabel:'وسيلة الاستلام', methodPaypal:'PayPal', methodBank:'تحويل بنكي (آيبان)', methodWallet:'محفظة إلكترونية',
+    withdrawDetailsLabel:'بيانات الاستلام', withdrawDetailsPh:'بريد PayPal أو الآيبان أو رقم المحفظة',
+    withdrawNote:'يُحجز المبلغ من محفظتك فور إنشاء الطلب، وتعالجه الإدارة يدويًا بعد المراجعة. لا يوجد دفع فوري، وإن رُفض الطلب عاد المبلغ لمحفظتك.',
+    withdrawBtn:'إنشاء طلب سحب', myWithdrawalsTitle:'طلبات سحبي', withdrawalsEmpty:'لا طلبات سحب بعد.',
+    walletLedgerTitle:'سجل حركات المحفظة', walletLedgerEmpty:'لا حركات محفظة بعد.', walletLogin:'سجّل الدخول لترى محفظتك وتديرها.',
+    stApproved:'معتمد ✓', thAmount:'المبلغ', thMethod:'الوسيلة', thDetails:'بيانات الاستلام', thUser:'المستخدم', thPackage:'الباقة', thPrice:'السعر',
+    adminTitle:'لوحة الإدارة', adminSub:'اعتمد طلبات شراء النقاط وشحن المحفظة بعد التأكد من استلام الدفع فعليًا، واعتمد طلبات السحب بعد تحويل المبلغ للمستخدم يدويًا خارج النظام.',
+    adminOrdersTitle:'طلبات شراء نقاط معلقة', adminWalletOrdersTitle:'طلبات شحن محفظة معلقة', adminWithdrawalsTitle:'طلبات سحب معلقة',
+    adminEmpty:'لا طلبات معلقة.', approve:'اعتماد', loginFirstBuy:'سجّل الدخول أولًا لشراء النقاط', loginFirstWallet:'سجّل الدخول أولًا لإدارة محفظتك',
+    armApprove:'اضغط زر الاعتماد مجددًا للتأكيد', armAdminReject:'اضغط زر الرفض مجددًا للتأكيد',
+    paidTag:'مدفوع 💰 {n} ريال/مختبِر'
   },
   en: {
     docTitle:'Tester Exchange — test other developers apps and get yours tested', logo1:'Tester', logo2:'Exchange',
@@ -223,7 +326,7 @@ const I18N = {
     myJoinsTitle:'My Tests', myJoinsSub:'Apps you joined to test and the status of each request.', ledgerTitle:'My Points Ledger', ledgerSub:'Every points movement on your account.', leadersTitle:'Top Testers', leadersSub:'Ranked by confirmed tests, then points.',
     stepsTitle:'Steps for a successful test', stepsSub:'To get confirmed and earn your points smoothly:',
     step1:'<b>Join first</b><br>Your email is attached to the test request for the app owner to see.', step2:'<b>Open the test link</b><br>Once added to the tester list, install the app from the official link.', step3:'<b>Test seriously</b><br>Use the core features and keep the app installed for the required testing period.', step4:'<b>Earn your points</b><br>The owner confirms your test and 10 points land in your account instantly.',
-    footer:'Tester Exchange — a developer community exchanging app testing for points. Points exist only inside the platform and are not money.',
+    footer:'Tester Exchange — a developer community exchanging app testing for points and rewards. Points exist only inside the platform; wallet earnings are withdrawn after manual admin approval.',
     points:'⭐ {n} points', hello:'Hello {name} — your balance is {n} points', daily:'Daily check-ins: {total} of {max} days', dailyDone:' — checked in today ✓',
     checkinFull:'You completed 14 check-in days 🎉', checkinDone:'Checked in today ✓', checkinBtn:'📅 Check in today (+1)',
     marketEmpty:'No apps in the market yet. Be the first to publish yours after signing up!', yourApp:'Your app', manageTesters:'Manage testers', openTest:'Open test link', rejectedBefore:'Your request was rejected before', rejoin:'Join again', full:'All seats taken', joinBtn:'Join this test (+10 when confirmed)',
@@ -237,7 +340,33 @@ const I18N = {
     cost:'Cost: {cost} points ({seats} testers × 10)', costBalance:' — your current balance is {n} points', costLogin:' — log in to publish',
     loginFirstPublish:'Log in first to publish your app', loginFirstJoin:'Log in first to join a test', genericError:'Something went wrong, please try again',
     armConfirm:'Press the confirm button again: the tester will receive 10 points', armReject:'Press the reject button again: the seat will free up for another tester', armClose:'Press the close button again: empty-seat points will be refunded',
-    stOpen:'Open', stClosed:'Closed', stPending:'Awaiting confirmation', stConfirmed:'Confirmed ✓', stRejected:'Rejected'
+    stOpen:'Open', stClosed:'Closed', stPending:'Awaiting confirmation', stConfirmed:'Confirmed ✓', stRejected:'Rejected',
+    navEarn:'💰 Earn Money', navBuy:'Buy Points', navWallet:'My Wallet', badge4:'💰 Paid apps with withdrawable rewards',
+    earnTitle:'💰 Earn Money — Paid Apps', earnSub:'Owners of these apps pay a cash reward for every confirmed tester, added to your wallet together with 10 points. You can request a withdrawal once you reach 50 SAR.',
+    earnEmpty:'No paid apps right now. Check back later or browse the regular app market.',
+    rewardEach:'💰 {n} SAR reward + 10 points when confirmed', joinPaidBtn:'Join paid test',
+    paidLabel:'Paid app: show it in the Earn Money section and pay a reward per confirmed tester',
+    rewardLabel:'Reward per tester (SAR, minimum 5)',
+    rewardNote:'The total rewards are reserved from your wallet balance when you publish, and empty-seat rewards are refunded when you close the app. Top up your wallet first if you have no balance.',
+    costPaid:' + {total} SAR rewards reserved from your wallet (balance {bal} SAR)',
+    buyTitle:'Buy Points', buySub:'Buy points to publish your app to more testers without waiting to earn them by testing.',
+    buyNote:'Payment is manual for now: creating an order is not a completed payment. Pay the package price to the admin by the agreed method, and the points will be added after the admin confirms receiving your payment. There is no instant or automatic payment.',
+    pkgPoints:'{n} points', pkgPrice:'{n} SAR', buyBtn:'Order', myOrdersTitle:'My purchase orders', ordersEmpty:'No purchase orders yet.',
+    walletTitle:'My Wallet', walletSub:'Your earnings from paid apps, balance top-ups for publishing paid apps, and withdrawal requests.',
+    walletBalance:'Wallet balance', sarUnit:'SAR',
+    topupLabel:'Top up wallet (SAR, minimum 25)', topupNote:'Top-up is manual: create the order, pay the admin, and the balance is added after the admin confirms receiving payment.', topupBtn:'Create top-up order',
+    myWalletOrdersTitle:'My top-up orders', walletOrdersEmpty:'No top-up orders yet.',
+    withdrawLabel:'Withdrawal request (SAR, minimum 50)', withdrawMethodLabel:'Payout method', methodPaypal:'PayPal', methodBank:'Bank transfer (IBAN)', methodWallet:'E-wallet',
+    withdrawDetailsLabel:'Payout details', withdrawDetailsPh:'PayPal email, IBAN, or wallet number',
+    withdrawNote:'The amount is reserved from your wallet as soon as you create the request, and the admin processes it manually after review. There is no instant payment; if the request is rejected, the amount returns to your wallet.',
+    withdrawBtn:'Create withdrawal request', myWithdrawalsTitle:'My withdrawal requests', withdrawalsEmpty:'No withdrawal requests yet.',
+    walletLedgerTitle:'Wallet movements', walletLedgerEmpty:'No wallet movements yet.', walletLogin:'Log in to see and manage your wallet.',
+    stApproved:'Approved ✓', thAmount:'Amount', thMethod:'Method', thDetails:'Payout details', thUser:'User', thPackage:'Package', thPrice:'Price',
+    adminTitle:'Admin Panel', adminSub:'Approve point purchases and wallet top-ups only after actually receiving payment, and approve withdrawals after transferring the amount to the user manually outside the system.',
+    adminOrdersTitle:'Pending point purchase orders', adminWalletOrdersTitle:'Pending wallet top-up orders', adminWithdrawalsTitle:'Pending withdrawal requests',
+    adminEmpty:'No pending requests.', approve:'Approve', loginFirstBuy:'Log in first to buy points', loginFirstWallet:'Log in first to manage your wallet',
+    armApprove:'Press the approve button again to confirm', armAdminReject:'Press the reject button again to confirm',
+    paidTag:'Paid 💰 {n} SAR/tester'
   }
 };
 const SERVER_EN = {
@@ -265,7 +394,30 @@ const SERVER_EN = {
   'عملية غير معروفة':'Unknown operation', 'حدث خطأ في الخادم، حاول مرة أخرى':'A server error occurred, please try again',
   'الطريقة غير مدعومة':'Method not supported', 'الطلب كبير جدًا':'Request too large',
   'نقاط ترحيبية عند التسجيل':'Welcome points on sign-up', 'نقطة حضور يومي':'Daily check-in point',
-  'مكافأة تأكيد اختبار تطبيق':'Reward for a confirmed app test', 'استرداد نقاط المقاعد الفارغة عند إغلاق تطبيق':'Refund of empty-seat points on app close'
+  'مكافأة تأكيد اختبار تطبيق':'Reward for a confirmed app test', 'استرداد نقاط المقاعد الفارغة عند إغلاق تطبيق':'Refund of empty-seat points on app close',
+  'اختر باقة نقاط صحيحة':'Choose a valid points package', 'هذه العملية للإدارة فقط':'This operation is for admins only',
+  'اختر وسيلة استلام صحيحة':'Choose a valid payout method',
+  'أدخل بيانات الاستلام (بريد PayPal أو الآيبان أو رقم المحفظة)':'Enter your payout details (PayPal email, IBAN, or wallet number)',
+  'رصيد محفظتك لا يكفي لهذا السحب':'Your wallet balance is not enough for this withdrawal',
+  'نقاطك أو رصيد محفظتك لا يكفي لنشر هذا التطبيق':'Your points or wallet balance are not enough to publish this app',
+  'مبلغ شحن المحفظة بين 25 و10000 ريال':'Wallet top-up amount must be between 25 and 10000 SAR',
+  'اعتُمد طلب شراء النقاط وأُضيفت النقاط للمستخدم':'Point purchase approved and points added to the user',
+  'رُفض طلب شراء النقاط':'Point purchase order rejected',
+  'اعتُمد طلب شحن المحفظة وأُضيف الرصيد للمستخدم':'Wallet top-up approved and balance added to the user',
+  'رُفض طلب شحن المحفظة':'Wallet top-up order rejected',
+  'اعتُمد طلب السحب. تأكد أنك حوّلت المبلغ للمستخدم يدويًا خارج النظام.':'Withdrawal approved. Make sure you transferred the amount to the user manually outside the system.',
+  'رُفض طلب السحب وأُعيد المبلغ لمحفظة المستخدم':'Withdrawal rejected and the amount returned to the user wallet',
+  'لا يمكن اعتماد هذا الطلب (ربما عولج مسبقًا)':'This order cannot be approved (it may already be handled)',
+  'لا يمكن رفض هذا الطلب (ربما عولج مسبقًا)':'This order cannot be rejected (it may already be handled)',
+  'لا يمكن اعتماد طلب الشحن هذا (ربما عولج مسبقًا)':'This top-up order cannot be approved (it may already be handled)',
+  'لا يمكن رفض طلب الشحن هذا (ربما عولج مسبقًا)':'This top-up order cannot be rejected (it may already be handled)',
+  'لا يمكن اعتماد طلب السحب هذا (ربما عولج مسبقًا)':'This withdrawal cannot be approved (it may already be handled)',
+  'لا يمكن رفض طلب السحب هذا (ربما عولج مسبقًا)':'This withdrawal cannot be rejected (it may already be handled)',
+  'حجز مبلغ طلب سحب بانتظار اعتماد الإدارة':'Withdrawal amount reserved pending admin approval',
+  'اعتماد طلب سحب وتحويله يدويًا خارج النظام':'Withdrawal approved and transferred manually outside the system',
+  'إعادة مبلغ طلب سحب مرفوض إلى المحفظة':'Rejected withdrawal amount returned to wallet',
+  'شحن محفظة باعتماد الإدارة بعد استلام الدفع':'Wallet top-up approved by admin after receiving payment',
+  'استرداد مكافآت المقاعد الفارغة عند إغلاق تطبيق مدفوع':'Empty-seat rewards refunded on paid app close'
 };
 function trServer(msg) {
   if (!msg || LANG === 'ar') return msg;
@@ -275,13 +427,27 @@ function trServer(msg) {
   if ((m = msg.match(/^أُغلق التطبيق واسترددت (\d+) نقطة عن المقاعد الفارغة\..*$/))) return 'App closed and ' + m[1] + ' points refunded for empty seats. Pending requests can still be confirmed or rejected.';
   if ((m = msg.match(/^نقاطك لا تكفي: تحتاج (\d+) نقطة.*$/))) return 'Not enough points: you need ' + m[1] + ' points to publish this app';
   if ((m = msg.match(/^نشر تطبيق: (.+) \((\d+) مختبِر × 10 نقاط\)$/))) return 'Published app: ' + m[1] + ' (' + m[2] + ' testers × 10 points)';
+  if ((m = msg.match(/^أُنشئ طلب شراء (\d+) نقطة مقابل ([\d.]+) ريال\..*$/))) return 'Order created for ' + m[1] + ' points for ' + m[2] + ' SAR. This is not a completed payment: pay the admin by the agreed method, and the points will be added after the admin confirms receiving payment.';
+  if ((m = msg.match(/^أُنشئ طلب شحن محفظة بمبلغ ([\d.]+) ريال\..*$/))) return 'Wallet top-up order created for ' + m[1] + ' SAR. This is not a completed payment: pay the admin by the agreed method, and the balance will be added after the admin confirms receiving payment.';
+  if ((m = msg.match(/^أُنشئ طلب سحب ([\d.]+) ريال.*$/))) return 'Withdrawal request created for ' + m[1] + ' SAR and the amount was reserved from your wallet. The admin will process it manually after review; there is no instant payment.';
+  if ((m = msg.match(/^نُشر تطبيقك المدفوع.*خُصم (\d+) نقطة وحُجز ([\d.]+) ريال.*$/))) return 'Your paid app was published in the Earn Money section; ' + m[1] + ' points were deducted and ' + m[2] + ' SAR of rewards were reserved from your wallet.';
+  if ((m = msg.match(/^انضممت للاختبار المدفوع\..*و([\d.]+) ريال في محفظتك.*$/))) return 'You joined the paid test. Open the test link and try the app; you will earn 10 points and ' + m[1] + ' SAR in your wallet when the owner confirms you.';
+  if ((m = msg.match(/^تم التأكيد، وحصل المختبِر على 10 نقاط و([\d.]+) ريال في محفظته$/))) return 'Confirmed — the tester received 10 points and ' + m[1] + ' SAR in their wallet.';
+  if ((m = msg.match(/^أُغلق التطبيق واسترددت (\d+) نقطة و([\d.]+) ريال.*$/))) return 'App closed; ' + m[1] + ' points and ' + m[2] + ' SAR of empty-seat rewards were refunded. Pending requests can still be confirmed or rejected.';
+  if ((m = msg.match(/^رصيد محفظتك لا يكفي لحجز المكافآت: تحتاج ([\d.]+) ريال ورصيدك ([\d.]+) ريال$/))) return 'Your wallet balance is not enough to reserve the rewards: you need ' + m[1] + ' SAR and your balance is ' + m[2] + ' SAR.';
+  if ((m = msg.match(/^مكافأة المختبِر الواحد بين ([\d.]+) و([\d.]+) ريال$/))) return 'Reward per tester must be between ' + m[1] + ' and ' + m[2] + ' SAR.';
+  if ((m = msg.match(/^الحد الأدنى للسحب ([\d.]+) ريال$/))) return 'Minimum withdrawal is ' + m[1] + ' SAR.';
+  if ((m = msg.match(/^حجز مكافآت تطبيق مدفوع: (.+) \((\d+) مختبِر × ([\d.]+) ريال\)$/))) return 'Reserved paid-app rewards: ' + m[1] + ' (' + m[2] + ' testers × ' + m[3] + ' SAR)';
+  if ((m = msg.match(/^مكافأة اختبار مدفوع: (.+)$/))) return 'Paid test reward: ' + m[1];
+  if ((m = msg.match(/^شراء نقاط: (\d+) نقطة مقابل ([\d.]+) ريال.*$/))) return 'Bought points: ' + m[1] + ' points for ' + m[2] + ' SAR (admin approval after receiving payment)';
   if (msg.startsWith('قاعدة البيانات غير مهيأة')) return 'The database is not configured yet. Connect Neon Postgres to the Vercel project and redeploy.';
   return msg;
 }
 let LANG = 'ar';
 try { if (localStorage.getItem('te_lang') === 'en') LANG = 'en'; } catch {}
 const t = (k, v = {}) => { let s = (I18N[LANG] && I18N[LANG][k]) || I18N.ar[k] || k; for (const key in v) s = s.split('{' + key + '}').join(v[key]); return s; };
-const statusText = (s) => t({ open:'stOpen', closed:'stClosed', pending:'stPending', confirmed:'stConfirmed', rejected:'stRejected' }[s] || s);
+const statusText = (s) => t({ open:'stOpen', closed:'stClosed', pending:'stPending', confirmed:'stConfirmed', rejected:'stRejected', approved:'stApproved' }[s] || s);
+const sarFmt = (h) => (Number(h || 0) / 100).toFixed(2).replace(/\.00$/, '');
 function applyLang() {
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
@@ -296,7 +462,7 @@ function setLang(lang) {
   try { localStorage.setItem('te_lang', lang); } catch {}
   applyLang(); render();
 }
-let S = { user:null, market:[], leaderboard:[], myApps:[], myJoins:[], ledger:[], daily:{total:0,today:false,max:14} };
+let S = { user:null, market:[], leaderboard:[], myApps:[], myJoins:[], ledger:[], daily:{total:0,today:false,max:14}, packages:[{points:100,priceHalalas:1900},{points:300,priceHalalas:4900},{points:1000,priceHalalas:12900}], myOrders:[], myWithdrawals:[], walletLedger:[], myWalletOrders:[], adminOrders:[], adminWithdrawals:[], adminWalletOrders:[] };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate = (d) => new Date(d).toLocaleDateString(LANG === 'ar' ? 'ar' : 'en-GB', { year:'numeric', month:'short', day:'numeric' });
@@ -327,37 +493,94 @@ function render() {
   $('accountSection').classList.toggle('hidden', !user);
   $('logoutBtn').classList.toggle('hidden', !user);
   $('pointsPill').classList.toggle('hidden', !user);
+  $('walletPill').classList.toggle('hidden', !user);
+  $('adminSection').classList.toggle('hidden', !(user && user.is_admin));
   if (user) {
     $('pointsPill').textContent = t('points', { n:user.points });
+    $('walletPill').textContent = '💰 ' + sarFmt(user.wallet_halalas) + ' ' + t('sarUnit');
     $('hello').textContent = t('hello', { name:user.name, n:user.points });
     const d = S.daily;
     $('dailyInfo').textContent = t('daily', { total:d.total, max:d.max }) + (d.today ? t('dailyDone') : '');
     $('checkinBtn').disabled = d.today || d.total >= d.max;
     $('checkinBtn').textContent = d.total >= d.max ? t('checkinFull') : (d.today ? t('checkinDone') : t('checkinBtn'));
   }
-  renderMarket(); renderMyApps(); renderMyJoins(); renderLedger(); renderLeaders(); updateCost();
+  renderEarn(); renderMarket(); renderBuy(); renderWallet(); renderAdmin(); renderMyApps(); renderMyJoins(); renderLedger(); renderLeaders(); updateCost();
+}
+function appCard(a) {
+  const remaining = a.seats - a.occupied;
+  const mine = S.user && a.owner_id === S.user.id;
+  let action;
+  if (mine) action = '<span class="tag open">' + esc(t('yourApp')) + '</span> <a href="#myapps">' + esc(t('manageTesters')) + '</a>';
+  else if (a.my_status === 'pending' || a.my_status === 'confirmed')
+    action = '<span class="tag ' + a.my_status + '">' + esc(statusText(a.my_status)) + '</span> <a class="btn blue small" target="_blank" rel="noopener" href="' + esc(a.test_url) + '">' + esc(t('openTest')) + '</a>';
+  else if (a.my_status === 'rejected' && remaining > 0)
+    action = '<span class="tag rejected">' + esc(t('rejectedBefore')) + '</span> <button class="btn small" data-join="' + a.id + '">' + esc(t('rejoin')) + '</button>';
+  else if (remaining <= 0) action = '<span class="tag closed">' + esc(t('full')) + '</span>';
+  else action = '<button class="btn small" data-join="' + a.id + '">' + esc(t(a.is_paid ? 'joinPaidBtn' : 'joinBtn')) + '</button>';
+  return '<article class="card app-card' + (a.is_paid ? ' paid-card' : '') + '"><h3>' + esc(a.title) + '</h3>'
+    + (a.is_paid ? '<p style="margin:6px 0"><span class="reward-tag">' + esc(t('rewardEach', { n:sarFmt(a.reward_halalas) })) + '</span></p>' : '')
+    + '<div class="meta">' + esc(t('byOwner', { name:a.owner_name })) + ' • ' + fmtDate(a.created_at) + '</div>'
+    + (a.description ? '<p>' + esc(a.description) + '</p>' : '')
+    + '<div class="progress"><i style="width:' + Math.min(100, a.occupied / a.seats * 100) + '%"></i></div>'
+    + '<div class="meta">' + esc(t('seatsOccupied', { occ:a.occupied, seats:a.seats, rem:remaining })) + '</div>'
+    + '<p style="margin:12px 0 0">' + action + '</p></article>';
+}
+function renderEarn() {
+  const paid = S.market.filter((a) => a.is_paid);
+  $('earnList').innerHTML = paid.length ? paid.map(appCard).join('') : '<div class="empty">' + esc(t('earnEmpty')) + '</div>';
 }
 function renderMarket() {
-  const el = $('marketList');
-  if (!S.market.length) { el.innerHTML = '<div class="empty">' + esc(t('marketEmpty')) + '</div>'; return; }
-  el.innerHTML = S.market.map((a) => {
-    const remaining = a.seats - a.occupied;
-    const mine = S.user && a.owner_id === S.user.id;
-    let action;
-    if (mine) action = '<span class="tag open">' + esc(t('yourApp')) + '</span> <a href="#myapps">' + esc(t('manageTesters')) + '</a>';
-    else if (a.my_status === 'pending' || a.my_status === 'confirmed')
-      action = '<span class="tag ' + a.my_status + '">' + esc(statusText(a.my_status)) + '</span> <a class="btn blue small" target="_blank" rel="noopener" href="' + esc(a.test_url) + '">' + esc(t('openTest')) + '</a>';
-    else if (a.my_status === 'rejected' && remaining > 0)
-      action = '<span class="tag rejected">' + esc(t('rejectedBefore')) + '</span> <button class="btn small" data-join="' + a.id + '">' + esc(t('rejoin')) + '</button>';
-    else if (remaining <= 0) action = '<span class="tag closed">' + esc(t('full')) + '</span>';
-    else action = '<button class="btn small" data-join="' + a.id + '">' + esc(t('joinBtn')) + '</button>';
-    return '<article class="card app-card"><h3>' + esc(a.title) + '</h3>'
-      + '<div class="meta">' + esc(t('byOwner', { name:a.owner_name })) + ' • ' + fmtDate(a.created_at) + '</div>'
-      + (a.description ? '<p>' + esc(a.description) + '</p>' : '')
-      + '<div class="progress"><i style="width:' + Math.min(100, a.occupied / a.seats * 100) + '%"></i></div>'
-      + '<div class="meta">' + esc(t('seatsOccupied', { occ:a.occupied, seats:a.seats, rem:remaining })) + '</div>'
-      + '<p style="margin:12px 0 0">' + action + '</p></article>';
-  }).join('');
+  const free = S.market.filter((a) => !a.is_paid);
+  $('marketList').innerHTML = free.length ? free.map(appCard).join('') : '<div class="empty">' + esc(t('marketEmpty')) + '</div>';
+}
+function orderTable(rows, cols, emptyText) {
+  if (!rows.length) return '<p class="meta">' + esc(emptyText) + '</p>';
+  return '<table><tbody>' + rows.map((r) => '<tr>' + cols(r) + '<td><span class="tag ' + r.status + '">' + esc(statusText(r.status)) + '</span><br><span class="meta">' + fmtDate(r.created_at) + '</span></td></tr>').join('') + '</tbody></table>';
+}
+function renderBuy() {
+  $('pkgGrid').innerHTML = (S.packages || []).map((pkg) =>
+    '<div class="pkg"><div class="pts">' + esc(t('pkgPoints', { n:pkg.points })) + '</div>'
+    + '<div class="price">' + esc(t('pkgPrice', { n:sarFmt(pkg.priceHalalas) })) + '</div>'
+    + '<button class="btn" data-buy="' + pkg.points + '">' + esc(t('buyBtn')) + '</button></div>').join('');
+  $('myOrdersList').innerHTML = S.user
+    ? orderTable(S.myOrders || [], (o) => '<td>' + esc(t('pkgPoints', { n:o.package_points })) + ' — ' + sarFmt(o.price_halalas) + ' ' + esc(t('sarUnit')) + '</td>', t('ordersEmpty'))
+    : '<p class="meta">' + esc(t('walletLogin')) + '</p>';
+}
+function renderWallet() {
+  const user = S.user;
+  $('walletBalance').textContent = user ? sarFmt(user.wallet_halalas) + ' ' + t('sarUnit') : '—';
+  if (!user) {
+    $('myWalletOrdersList').innerHTML = '<p class="meta">' + esc(t('walletLogin')) + '</p>';
+    $('myWithdrawalsList').innerHTML = ''; $('walletLedgerList').innerHTML = '';
+    return;
+  }
+  $('myWalletOrdersList').innerHTML = '<h3>' + esc(t('myWalletOrdersTitle')) + '</h3>'
+    + orderTable(S.myWalletOrders || [], (o) => '<td>' + sarFmt(o.amount_halalas) + ' ' + esc(t('sarUnit')) + '</td>', t('walletOrdersEmpty'));
+  const methodName = (m) => t({ paypal:'methodPaypal', bank:'methodBank', wallet:'methodWallet' }[m] || m);
+  $('myWithdrawalsList').innerHTML = orderTable(S.myWithdrawals || [],
+    (w) => '<td>' + sarFmt(w.amount_halalas) + ' ' + esc(t('sarUnit')) + ' — ' + esc(methodName(w.method)) + '</td>', t('withdrawalsEmpty'));
+  $('walletLedgerList').innerHTML = (S.walletLedger && S.walletLedger.length)
+    ? '<table><tbody>' + S.walletLedger.map((l) => '<tr><td>' + esc(trServer(l.reason)) + '<br><span class="meta">' + fmtDate(l.created_at) + '</span></td>'
+      + '<td class="' + (l.amount_halalas >= 0 ? 'pos' : 'neg') + '">' + (l.amount_halalas >= 0 ? '+' : '') + sarFmt(l.amount_halalas) + ' ' + esc(t('sarUnit')) + '</td></tr>').join('') + '</tbody></table>'
+    : '<p class="meta">' + esc(t('walletLedgerEmpty')) + '</p>';
+}
+function renderAdmin() {
+  if (!(S.user && S.user.is_admin)) return;
+  const methodName = (m) => t({ paypal:'methodPaypal', bank:'methodBank', wallet:'methodWallet' }[m] || m);
+  const actions = (kind, id) => '<button class="btn small" data-admin-approve="' + kind + ':' + id + '">' + esc(t('approve')) + '</button> '
+    + '<button class="btn danger small" data-admin-reject="' + kind + ':' + id + '">' + esc(t('reject')) + '</button>';
+  $('adminOrdersList').innerHTML = (S.adminOrders && S.adminOrders.length)
+    ? '<table><thead><tr><th>' + esc(t('thUser')) + '</th><th>' + esc(t('thPackage')) + '</th><th>' + esc(t('thPrice')) + '</th><th>' + esc(t('thAction')) + '</th></tr></thead><tbody>'
+      + S.adminOrders.map((o) => '<tr><td>' + esc(o.user_name) + '<br><span class="email">' + esc(o.user_email) + '</span></td><td>' + esc(t('pkgPoints', { n:o.package_points })) + '</td><td>' + sarFmt(o.price_halalas) + ' ' + esc(t('sarUnit')) + '</td><td>' + actions('order', o.id) + '</td></tr>').join('') + '</tbody></table>'
+    : '<p class="meta">' + esc(t('adminEmpty')) + '</p>';
+  $('adminWalletOrdersList').innerHTML = (S.adminWalletOrders && S.adminWalletOrders.length)
+    ? '<table><thead><tr><th>' + esc(t('thUser')) + '</th><th>' + esc(t('thAmount')) + '</th><th>' + esc(t('thAction')) + '</th></tr></thead><tbody>'
+      + S.adminWalletOrders.map((o) => '<tr><td>' + esc(o.user_name) + '<br><span class="email">' + esc(o.user_email) + '</span></td><td>' + sarFmt(o.amount_halalas) + ' ' + esc(t('sarUnit')) + '</td><td>' + actions('walletOrder', o.id) + '</td></tr>').join('') + '</tbody></table>'
+    : '<p class="meta">' + esc(t('adminEmpty')) + '</p>';
+  $('adminWithdrawalsList').innerHTML = (S.adminWithdrawals && S.adminWithdrawals.length)
+    ? '<table><thead><tr><th>' + esc(t('thUser')) + '</th><th>' + esc(t('thAmount')) + '</th><th>' + esc(t('thMethod')) + '</th><th>' + esc(t('thDetails')) + '</th><th>' + esc(t('thAction')) + '</th></tr></thead><tbody>'
+      + S.adminWithdrawals.map((w) => '<tr><td>' + esc(w.user_name) + '<br><span class="email">' + esc(w.user_email) + '</span></td><td>' + sarFmt(w.amount_halalas) + ' ' + esc(t('sarUnit')) + '</td><td>' + esc(methodName(w.method)) + '</td><td class="email">' + esc(w.payout_details) + '</td><td>' + actions('withdrawal', w.id) + '</td></tr>').join('') + '</tbody></table>'
+    : '<p class="meta">' + esc(t('adminEmpty')) + '</p>';
 }
 function renderMyApps() {
   const el = $('myAppsList');
@@ -372,7 +595,8 @@ function renderMyApps() {
             : '—') + '</td></tr>').join('') + '</tbody></table>'
       : '<p class="meta">' + esc(t('noTesters')) + '</p>';
     return '<article class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between">'
-      + '<h3 style="margin:0">' + esc(a.title) + ' <span class="tag ' + a.status + '">' + esc(statusText(a.status)) + '</span></h3>'
+      + '<h3 style="margin:0">' + esc(a.title) + ' <span class="tag ' + a.status + '">' + esc(statusText(a.status)) + '</span>'
+      + (a.is_paid ? ' <span class="reward-tag">' + esc(t('paidTag', { n:sarFmt(a.reward_halalas) })) + '</span>' : '') + '</h3>'
       + (a.status === 'open' ? '<button class="btn ghost small" data-close="' + a.id + '">' + esc(t('closeRefund')) + '</button>' : '') + '</div>'
       + '<p class="meta">' + esc(t('myAppMeta', { occ:a.occupied, seats:a.seats, conf:a.confirmed })) + '<a target="_blank" rel="noopener" href="' + esc(a.test_url) + '">' + esc(t('testLink')) + '</a></p>'
       + testers + '</article>';
@@ -383,7 +607,7 @@ function renderMyJoins() {
   if (!S.user) { el.innerHTML = '<div class="empty">' + esc(t('myJoinsLogin')) + '</div>'; return; }
   if (!S.myJoins.length) { el.innerHTML = '<div class="empty">' + esc(t('myJoinsEmpty')) + '</div>'; return; }
   el.innerHTML = '<div class="card"><table><thead><tr><th>' + esc(t('thApp')) + '</th><th>' + esc(t('thOwner')) + '</th><th>' + esc(t('thStatus')) + '</th><th>' + esc(t('thTestLink')) + '</th></tr></thead><tbody>'
-    + S.myJoins.map((j) => '<tr><td>' + esc(j.title) + '</td><td>' + esc(j.owner_name) + '</td>'
+    + S.myJoins.map((j) => '<tr><td>' + esc(j.title) + (j.is_paid ? '<br><span class="reward-tag">' + esc(t('rewardEach', { n:sarFmt(j.reward_halalas) })) + '</span>' : '') + '</td><td>' + esc(j.owner_name) + '</td>'
       + '<td><span class="tag ' + j.status + '">' + esc(statusText(j.status)) + '</span></td>'
       + '<td><a target="_blank" rel="noopener" href="' + esc(j.test_url) + '">' + esc(t('openLink')) + '</a></td></tr>').join('')
     + '</tbody></table></div>';
@@ -404,7 +628,12 @@ function renderLeaders() {
 }
 function updateCost() {
   const seats = Number($('appSeats').value) || 0;
-  $('costInfo').textContent = t('cost', { cost:seats * 10, seats }) + (S.user ? t('costBalance', { n:S.user.points }) : t('costLogin'));
+  let text = t('cost', { cost:seats * 10, seats }) + (S.user ? t('costBalance', { n:S.user.points }) : t('costLogin'));
+  if ($('appPaid').checked) {
+    const reward = Number($('appReward').value) || 0;
+    text += t('costPaid', { total:sarFmt(Math.round(seats * reward * 100)), bal:S.user ? sarFmt(S.user.wallet_halalas) : '0' });
+  }
+  $('costInfo').textContent = text;
 }
 $('langBtn').onclick = () => setLang(LANG === 'ar' ? 'en' : 'ar');
 $('tabRegister').onclick = () => { $('registerForm').classList.remove('hidden'); $('loginForm').classList.add('hidden'); $('tabRegister').classList.add('active'); $('tabLogin').classList.remove('active'); };
@@ -414,10 +643,22 @@ $('loginForm').onsubmit = async (e) => { e.preventDefault(); try { await run('lo
 $('logoutBtn').onclick = () => run('logout').catch(() => {});
 $('checkinBtn').onclick = (e) => run('checkin', {}, e.target).catch(() => {});
 $('appSeats').oninput = updateCost;
+$('appReward').oninput = updateCost;
+$('appPaid').onchange = () => { $('rewardRow').classList.toggle('hidden', !$('appPaid').checked); updateCost(); };
+$('topupForm').onsubmit = async (e) => {
+  e.preventDefault();
+  if (!S.user) { toast(t('loginFirstWallet'), true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
+  try { await run('topupWallet', { amountSar:Number($('topupAmount').value) }, e.target.querySelector('button')); } catch {}
+};
+$('withdrawForm').onsubmit = async (e) => {
+  e.preventDefault();
+  if (!S.user) { toast(t('loginFirstWallet'), true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
+  try { await run('withdraw', { amountSar:Number($('withdrawAmount').value), method:$('withdrawMethod').value, details:$('withdrawDetails').value }, e.target.querySelector('button')); e.target.reset(); } catch {}
+};
 $('publishForm').onsubmit = async (e) => {
   e.preventDefault();
   if (!S.user) { toast(t('loginFirstPublish'), true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
-  try { await run('publish', { title:$('appTitle').value, description:$('appDesc').value, testUrl:$('appUrl').value, seats:Number($('appSeats').value) }, e.target.querySelector('button')); e.target.reset(); $('appSeats').value = 5; updateCost(); } catch {}
+  try { await run('publish', { title:$('appTitle').value, description:$('appDesc').value, testUrl:$('appUrl').value, seats:Number($('appSeats').value), isPaid:$('appPaid').checked, rewardSar:Number($('appReward').value) }, e.target.querySelector('button')); e.target.reset(); $('appSeats').value = 5; $('appReward').value = 5; $('rewardRow').classList.add('hidden'); updateCost(); } catch {}
 };
 function arm(btn, msg) {
   if (btn.dataset.armed) return true;
@@ -432,6 +673,21 @@ document.addEventListener('click', async (e) => {
   const confirmBtn = e.target.closest('[data-confirm]');
   const rejectBtn = e.target.closest('[data-reject]');
   const closeBtn = e.target.closest('[data-close]');
+  const buyBtn = e.target.closest('[data-buy]');
+  const adminApprove = e.target.closest('[data-admin-approve]');
+  const adminReject = e.target.closest('[data-admin-reject]');
+  if (buyBtn) {
+    if (!S.user) { toast(t('loginFirstBuy'), true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
+    run('buyPoints', { packagePoints:Number(buyBtn.dataset.buy) }, buyBtn).catch(() => {});
+  }
+  const adminAction = (el, decision) => {
+    const [kind, id] = el.dataset[decision === 'approve' ? 'adminApprove' : 'adminReject'].split(':');
+    const map = { order:['adminDecideOrder','orderId'], walletOrder:['adminDecideWalletOrder','orderId'], withdrawal:['adminDecideWithdrawal','withdrawalId'] };
+    const [action, key] = map[kind];
+    run(action, { [key]:Number(id), decision }, el).catch(() => {});
+  };
+  if (adminApprove && arm(adminApprove, t('armApprove'))) adminAction(adminApprove, 'approve');
+  if (adminReject && arm(adminReject, t('armAdminReject'))) adminAction(adminReject, 'reject');
   if (join) {
     if (!S.user) { toast(t('loginFirstJoin'), true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
     run('join', { appId:Number(join.dataset.join) }, join).catch(() => {});
