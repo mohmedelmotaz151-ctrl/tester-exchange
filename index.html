@@ -289,7 +289,7 @@ $('publishForm').onsubmit = async (e) => {
   if (!S.user) { toast('سجّل الدخول أولًا لنشر تطبيقك', true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
   try { await run('publish', { title:$('appTitle').value, description:$('appDesc').value, testUrl:$('appUrl').value, seats:Number($('appSeats').value) }, e.target.querySelector('button')); e.target.reset(); $('appSeats').value = 5; updateCost(); } catch {}
 };
-function arm(btn, msg) {  if (btn.dataset.armed) return true;  btn.dataset.armed = '1';  btn.textContent = 'اضغط مجددًا للتأكيد';  toast(msg);  setTimeout(() => render(), 6000);  return false;}document.addEventListener('click', async (e) => {
+function arm(btn, msg) {  if (btn.dataset.armed) return true;  btn.dataset.armed = '1';  btn.textContent = 'اضغط مجددًا للتأكيد';  toast(msg);  setTimeout(() => render(), 30000);  return false;}document.addEventListener('click', async (e) => {
   const join = e.target.closest('[data-join]');
   const confirmBtn = e.target.closest('[data-confirm]');
   const rejectBtn = e.target.closest('[data-reject]');
