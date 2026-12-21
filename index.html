@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تبادل المختبِرين — اختبر تطبيقات غيرك واجعلهم يختبرون تطبيقك</title>
-<meta name="description" content="منصة عربية لتبادل اختبار التطبيقات بين المطوّرين بنظام نقاط: سجّل واحصل على 50 نقطة، اختبر تطبيقات واكسب، وانشر تطبيقك ليختبره الآخرون.">
+<meta name="description" content="منصة لتبادل اختبار التطبيقات بين المطوّرين بنظام نقاط: سجّل واحصل على 50 نقطة، اختبر تطبيقات واكسب، وانشر تطبيقك ليختبره الآخرون. A points-based app tester exchange for developers.">
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--muted:#5b6b82;--brand:#0f766e;--brand2:#1d4ed8;--accent:#f59e0b;--line:#e2e8f0;--ok:#15803d;--bad:#b91c1c;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -17,6 +17,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdro
 .nav nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}.nav nav a{color:var(--muted)}
 .spacer{flex:1}
 .points-pill{background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:999px;padding:4px 14px;font-weight:700}
+.lang-btn{border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:999px;padding:5px 16px;font:inherit;font-weight:800;cursor:pointer}
+.lang-btn:hover{background:var(--brand);color:#fff}
 .hero{background:linear-gradient(135deg,#0f766e,#1d4ed8);color:#fff;padding:56px 0 64px}
 .hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px;line-height:1.35}
 .hero p{font-size:19px;max-width:720px;margin:0;opacity:.95}
@@ -42,7 +44,7 @@ input:focus,textarea:focus{outline:2px solid #99f6e4;border-color:var(--brand)}
 .tag{display:inline-block;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700}
 .tag.open,.tag.confirmed{background:#dcfce7;color:var(--ok)}.tag.closed,.tag.rejected{background:#fee2e2;color:var(--bad)}.tag.pending{background:#fef3c7;color:#92400e}
 .empty{text-align:center;color:var(--muted);padding:34px 18px;border:1.5px dashed #cbd5e1;border-radius:var(--radius);background:#fff}
-table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--muted);font-size:14px}
 .pos{color:var(--ok);font-weight:800}.neg{color:var(--bad);font-weight:800}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}.step b.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;margin-bottom:8px}
@@ -56,20 +58,21 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="logo" href="#top">تبادل <span>المختبِرين</span></a>
+  <a class="logo" href="#top"><span data-i18n="logo1">تبادل</span> <span data-i18n="logo2">المختبِرين</span></a>
   <nav>
-    <a href="#market">سوق التطبيقات</a><a href="#publish">انشر تطبيقك</a><a href="#myapps">تطبيقاتي</a>
-    <a href="#myjoins">اختباراتي</a><a href="#ledger">سجل النقاط</a><a href="#leaders">أفضل المختبِرين</a>
+    <a href="#market" data-i18n="navMarket">سوق التطبيقات</a><a href="#publish" data-i18n="navPublish">انشر تطبيقك</a><a href="#myapps" data-i18n="navMyApps">تطبيقاتي</a>
+    <a href="#myjoins" data-i18n="navMyJoins">اختباراتي</a><a href="#ledger" data-i18n="navLedger">سجل النقاط</a><a href="#leaders" data-i18n="navLeaders">أفضل المختبِرين</a>
   </nav>
   <div class="spacer"></div>
   <span id="pointsPill" class="points-pill hidden"></span>
-  <button id="logoutBtn" class="btn ghost small hidden">تسجيل الخروج</button>
+  <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language / تغيير اللغة">🌐 EN</button>
+  <button id="logoutBtn" class="btn ghost small hidden" data-i18n="logout">تسجيل الخروج</button>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-  <h1>اختبر تطبيقات غيرك… واجعلهم يختبرون تطبيقك</h1>
-  <p>منصة عربية للمطوّرين لتبادل اختبار التطبيقات بنظام نقاط عادل: كل اختبار مؤكد يكسبك 10 نقاط، وكل مختبِر تطلبه لتطبيقك يكلفك 10 نقاط.</p>
-  <div class="badges"><span class="badge">🎁 50 نقطة عند التسجيل</span><span class="badge">🧪 10 نقاط لكل اختبار مؤكد</span><span class="badge">📅 نقطة حضور يومي حتى 14 يومًا</span></div>
+  <h1 data-i18n="heroTitle">اختبر تطبيقات غيرك… واجعلهم يختبرون تطبيقك</h1>
+  <p data-i18n="heroText">منصة عربية للمطوّرين لتبادل اختبار التطبيقات بنظام نقاط عادل: كل اختبار مؤكد يكسبك 10 نقاط، وكل مختبِر تطلبه لتطبيقك يكلفك 10 نقاط.</p>
+  <div class="badges"><span class="badge" data-i18n="badge1">🎁 50 نقطة عند التسجيل</span><span class="badge" data-i18n="badge2">🧪 10 نقاط لكل اختبار مؤكد</span><span class="badge" data-i18n="badge3">📅 نقطة حضور يومي حتى 14 يومًا</span></div>
 </div></div>
 
 <main class="wrap">
@@ -79,25 +82,25 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
     <div class="grid2">
       <div class="card">
         <div class="tabs">
-          <button id="tabRegister" class="active" type="button">إنشاء حساب</button>
-          <button id="tabLogin" type="button">تسجيل الدخول</button>
+          <button id="tabRegister" class="active" type="button" data-i18n="tabRegister">إنشاء حساب</button>
+          <button id="tabLogin" type="button" data-i18n="tabLogin">تسجيل الدخول</button>
         </div>
         <form id="registerForm">
-          <label for="regName">الاسم</label><input id="regName" required minlength="2" maxlength="80" autocomplete="name" placeholder="اسمك أو اسمك كمطوّر">
-          <label for="regEmail">البريد الإلكتروني</label><input id="regEmail" type="email" required autocomplete="email" placeholder="you@example.com" dir="ltr">
-          <label for="regPass">كلمة المرور (8 أحرف على الأقل)</label><input id="regPass" type="password" required minlength="8" autocomplete="new-password">
-          <p class="meta">استخدم بريد حساب Google الذي ستختبر به التطبيقات، ليراه أصحاب التطبيقات ويضيفوه إلى قوائم المختبِرين.</p>
-          <button class="btn" type="submit">إنشاء الحساب والحصول على 50 نقطة</button>
+          <label for="regName" data-i18n="name">الاسم</label><input id="regName" required minlength="2" maxlength="80" autocomplete="name" data-i18n-ph="namePh" placeholder="اسمك أو اسمك كمطوّر">
+          <label for="regEmail" data-i18n="email">البريد الإلكتروني</label><input id="regEmail" type="email" required autocomplete="email" placeholder="you@example.com" dir="ltr">
+          <label for="regPass" data-i18n="passwordLabel">كلمة المرور (8 أحرف على الأقل)</label><input id="regPass" type="password" required minlength="8" autocomplete="new-password">
+          <p class="meta" data-i18n="regNote">استخدم بريد حساب Google الذي ستختبر به التطبيقات، ليراه أصحاب التطبيقات ويضيفوه إلى قوائم المختبِرين.</p>
+          <button class="btn" type="submit" data-i18n="registerBtn">إنشاء الحساب والحصول على 50 نقطة</button>
         </form>
         <form id="loginForm" class="hidden">
-          <label for="loginEmail">البريد الإلكتروني</label><input id="loginEmail" type="email" required autocomplete="email" dir="ltr">
-          <label for="loginPass">كلمة المرور</label><input id="loginPass" type="password" required autocomplete="current-password">
-          <p></p><button class="btn blue" type="submit">تسجيل الدخول</button>
+          <label for="loginEmail" data-i18n="email">البريد الإلكتروني</label><input id="loginEmail" type="email" required autocomplete="email" dir="ltr">
+          <label for="loginPass" data-i18n="password">كلمة المرور</label><input id="loginPass" type="password" required autocomplete="current-password">
+          <p></p><button class="btn blue" type="submit" data-i18n="loginBtn">تسجيل الدخول</button>
         </form>
       </div>
       <div class="card" id="welcomeCard">
-        <h2 style="font-size:22px">كيف يعمل التبادل؟</h2>
-        <ol style="padding-inline-start:20px;margin:8px 0">
+        <h2 style="font-size:22px" data-i18n="howTitle">كيف يعمل التبادل؟</h2>
+        <ol style="padding-inline-start:20px;margin:8px 0" data-i18n-html="howList">
           <li>سجّل واحصل على <b>50 نقطة</b> فورًا.</li>
           <li>انضم لاختبار تطبيق من السوق، وافتح رابط الاختبار وجرّبه فعلًا.</li>
           <li>عندما يؤكد صاحب التطبيق اختبارك تكسب <b>10 نقاط</b>.</li>
@@ -116,70 +119,189 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
   </section>
 
   <section id="market">
-    <h2>سوق التطبيقات</h2>
-    <p class="sub">تطبيقات تحتاج مختبِرين الآن. انضم لاختبار تطبيق ليظهر لك رابط الاختبار، واكسب 10 نقاط عند تأكيد صاحبه.</p>
+    <h2 data-i18n="marketTitle">سوق التطبيقات</h2>
+    <p class="sub" data-i18n="marketSub">تطبيقات تحتاج مختبِرين الآن. انضم لاختبار تطبيق ليظهر لك رابط الاختبار، واكسب 10 نقاط عند تأكيد صاحبه.</p>
     <div id="marketList" class="grid"></div>
   </section>
 
   <section id="publish">
-    <h2>انشر تطبيقك</h2>
-    <p class="sub">يُخصم 10 نقاط عن كل مختبِر تطلبه، وتسترد نقاط المقاعد التي لم يشغلها أحد عند إغلاق التطبيق.</p>
+    <h2 data-i18n="publishTitle">انشر تطبيقك</h2>
+    <p class="sub" data-i18n="publishSub">يُخصم 10 نقاط عن كل مختبِر تطلبه، وتسترد نقاط المقاعد التي لم يشغلها أحد عند إغلاق التطبيق.</p>
     <form id="publishForm" class="card">
-      <label for="appTitle">اسم التطبيق</label><input id="appTitle" required maxlength="120" placeholder="مثال: تطبيق تنظيم المهام">
-      <label for="appDesc">وصف مختصر وما تريد اختباره</label><textarea id="appDesc" rows="3" maxlength="1000" placeholder="اشرح للمختبِرين ما الذي تريد تجربته والانتباه إليه"></textarea>
-      <label for="appUrl">رابط الاختبار</label><input id="appUrl" type="url" required dir="ltr" placeholder="https://play.google.com/apps/testing/...">
-      <label for="appSeats">عدد المختبِرين المطلوب</label><input id="appSeats" type="number" min="1" max="100" value="5" required>
+      <label for="appTitle" data-i18n="appTitleLabel">اسم التطبيق</label><input id="appTitle" required maxlength="120" data-i18n-ph="appTitlePh" placeholder="مثال: تطبيق تنظيم المهام">
+      <label for="appDesc" data-i18n="appDescLabel">وصف مختصر وما تريد اختباره</label><textarea id="appDesc" rows="3" maxlength="1000" data-i18n-ph="appDescPh" placeholder="اشرح للمختبِرين ما الذي تريد تجربته والانتباه إليه"></textarea>
+      <label for="appUrl" data-i18n="testUrlLabel">رابط الاختبار</label><input id="appUrl" type="url" required dir="ltr" placeholder="https://play.google.com/apps/testing/...">
+      <label for="appSeats" data-i18n="seatsLabel">عدد المختبِرين المطلوب</label><input id="appSeats" type="number" min="1" max="100" value="5" required>
       <p class="meta" id="costInfo"></p>
-      <button class="btn" type="submit">نشر التطبيق في السوق</button>
+      <button class="btn" type="submit" data-i18n="publishBtn">نشر التطبيق في السوق</button>
     </form>
   </section>
 
   <section id="myapps">
-    <h2>تطبيقاتي والمختبِرون</h2>
-    <p class="sub">هنا ترى بريد كل مختبِر انضم لتطبيقك. أضف بريده إلى قائمة المختبِرين في متجرك، وبعد أن يختبر فعلًا أكّد اختباره ليكسب 10 نقاط، أو ارفضه ليتحرر المقعد.</p>
+    <h2 data-i18n="myAppsTitle">تطبيقاتي والمختبِرون</h2>
+    <p class="sub" data-i18n="myAppsSub">هنا ترى بريد كل مختبِر انضم لتطبيقك. أضف بريده إلى قائمة المختبِرين في متجرك، وبعد أن يختبر فعلًا أكّد اختباره ليكسب 10 نقاط، أو ارفضه ليتحرر المقعد.</p>
     <div id="myAppsList"></div>
   </section>
 
   <section id="myjoins">
-    <h2>اختباراتي</h2>
-    <p class="sub">التطبيقات التي انضممت لاختبارها وحالة كل طلب.</p>
+    <h2 data-i18n="myJoinsTitle">اختباراتي</h2>
+    <p class="sub" data-i18n="myJoinsSub">التطبيقات التي انضممت لاختبارها وحالة كل طلب.</p>
     <div id="myJoinsList"></div>
   </section>
 
   <div class="grid2">
-    <section id="ledger"><h2>سجل نقاطي</h2><p class="sub">كل حركة نقاط في حسابك.</p><div id="ledgerList" class="card"></div></section>
-    <section id="leaders"><h2>أفضل المختبِرين</h2><p class="sub">مرتبون بعدد الاختبارات المؤكدة ثم النقاط.</p><div id="leadersList" class="card"></div></section>
+    <section id="ledger"><h2 data-i18n="ledgerTitle">سجل نقاطي</h2><p class="sub" data-i18n="ledgerSub">كل حركة نقاط في حسابك.</p><div id="ledgerList" class="card"></div></section>
+    <section id="leaders"><h2 data-i18n="leadersTitle">أفضل المختبِرين</h2><p class="sub" data-i18n="leadersSub">مرتبون بعدد الاختبارات المؤكدة ثم النقاط.</p><div id="leadersList" class="card"></div></section>
   </div>
 
   <section>
-    <h2>خطوات اختبار ناجح</h2><p class="sub">لتحصل على التأكيد والنقاط دون مشاكل:</p>
+    <h2 data-i18n="stepsTitle">خطوات اختبار ناجح</h2><p class="sub" data-i18n="stepsSub">لتحصل على التأكيد والنقاط دون مشاكل:</p>
     <div class="steps">
-      <div class="step"><b class="num">1</b><div><b>انضم أولًا</b><br>ينضم بريدك لطلب الاختبار ويراه صاحب التطبيق.</div></div>
-      <div class="step"><b class="num">2</b><div><b>افتح رابط الاختبار</b><br>بعد إضافتك لقائمة المختبِرين، ثبّت التطبيق من الرابط الرسمي.</div></div>
-      <div class="step"><b class="num">3</b><div><b>جرّب بجدية</b><br>استخدم الميزات الأساسية واترك التطبيق مثبتًا طوال فترة الاختبار المطلوبة.</div></div>
-      <div class="step"><b class="num">4</b><div><b>اكسب نقاطك</b><br>يؤكد صاحب التطبيق اختبارك فتُضاف 10 نقاط لحسابك فورًا.</div></div>
+      <div class="step"><b class="num">1</b><div data-i18n-html="step1"><b>انضم أولًا</b><br>ينضم بريدك لطلب الاختبار ويراه صاحب التطبيق.</div></div>
+      <div class="step"><b class="num">2</b><div data-i18n-html="step2"><b>افتح رابط الاختبار</b><br>بعد إضافتك لقائمة المختبِرين، ثبّت التطبيق من الرابط الرسمي.</div></div>
+      <div class="step"><b class="num">3</b><div data-i18n-html="step3"><b>جرّب بجدية</b><br>استخدم الميزات الأساسية واترك التطبيق مثبتًا طوال فترة الاختبار المطلوبة.</div></div>
+      <div class="step"><b class="num">4</b><div data-i18n-html="step4"><b>اكسب نقاطك</b><br>يؤكد صاحب التطبيق اختبارك فتُضاف 10 نقاط لحسابك فورًا.</div></div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap">تبادل المختبِرين — مجتمع مطوّرين يتبادلون اختبار التطبيقات بالنقاط. النقاط داخل المنصة فقط وليست مالًا.</div></footer>
+<footer><div class="wrap" data-i18n="footer">تبادل المختبِرين — مجتمع مطوّرين يتبادلون اختبار التطبيقات بالنقاط. النقاط داخل المنصة فقط وليست مالًا.</div></footer>
 <div id="toast" role="status"></div>
 
 <script>
+const I18N = {
+  ar: {
+    docTitle:'تبادل المختبِرين — اختبر تطبيقات غيرك واجعلهم يختبرون تطبيقك', logo1:'تبادل', logo2:'المختبِرين',
+    navMarket:'سوق التطبيقات', navPublish:'انشر تطبيقك', navMyApps:'تطبيقاتي', navMyJoins:'اختباراتي', navLedger:'سجل النقاط', navLeaders:'أفضل المختبِرين', logout:'تسجيل الخروج',
+    heroTitle:'اختبر تطبيقات غيرك… واجعلهم يختبرون تطبيقك', heroText:'منصة عربية للمطوّرين لتبادل اختبار التطبيقات بنظام نقاط عادل: كل اختبار مؤكد يكسبك 10 نقاط، وكل مختبِر تطلبه لتطبيقك يكلفك 10 نقاط.',
+    badge1:'🎁 50 نقطة عند التسجيل', badge2:'🧪 10 نقاط لكل اختبار مؤكد', badge3:'📅 نقطة حضور يومي حتى 14 يومًا',
+    tabRegister:'إنشاء حساب', tabLogin:'تسجيل الدخول', name:'الاسم', namePh:'اسمك أو اسمك كمطوّر', email:'البريد الإلكتروني', password:'كلمة المرور', passwordLabel:'كلمة المرور (8 أحرف على الأقل)',
+    regNote:'استخدم بريد حساب Google الذي ستختبر به التطبيقات، ليراه أصحاب التطبيقات ويضيفوه إلى قوائم المختبِرين.', registerBtn:'إنشاء الحساب والحصول على 50 نقطة', loginBtn:'تسجيل الدخول',
+    howTitle:'كيف يعمل التبادل؟', howList:'<li>سجّل واحصل على <b>50 نقطة</b> فورًا.</li><li>انضم لاختبار تطبيق من السوق، وافتح رابط الاختبار وجرّبه فعلًا.</li><li>عندما يؤكد صاحب التطبيق اختبارك تكسب <b>10 نقاط</b>.</li><li>انشر تطبيقك وحدد عدد المختبِرين: يُخصم <b>10 نقاط عن كل مختبِر</b>، وتسترد نقاط المقاعد الفارغة عند الإغلاق.</li><li>سجّل حضورك يوميًا واكسب نقطة كل يوم حتى <b>14 يومًا</b>.</li>',
+    marketTitle:'سوق التطبيقات', marketSub:'تطبيقات تحتاج مختبِرين الآن. انضم لاختبار تطبيق ليظهر لك رابط الاختبار، واكسب 10 نقاط عند تأكيد صاحبه.',
+    publishTitle:'انشر تطبيقك', publishSub:'يُخصم 10 نقاط عن كل مختبِر تطلبه، وتسترد نقاط المقاعد التي لم يشغلها أحد عند إغلاق التطبيق.',
+    appTitleLabel:'اسم التطبيق', appTitlePh:'مثال: تطبيق تنظيم المهام', appDescLabel:'وصف مختصر وما تريد اختباره', appDescPh:'اشرح للمختبِرين ما الذي تريد تجربته والانتباه إليه', testUrlLabel:'رابط الاختبار', seatsLabel:'عدد المختبِرين المطلوب', publishBtn:'نشر التطبيق في السوق',
+    myAppsTitle:'تطبيقاتي والمختبِرون', myAppsSub:'هنا ترى بريد كل مختبِر انضم لتطبيقك. أضف بريده إلى قائمة المختبِرين في متجرك، وبعد أن يختبر فعلًا أكّد اختباره ليكسب 10 نقاط، أو ارفضه ليتحرر المقعد.',
+    myJoinsTitle:'اختباراتي', myJoinsSub:'التطبيقات التي انضممت لاختبارها وحالة كل طلب.', ledgerTitle:'سجل نقاطي', ledgerSub:'كل حركة نقاط في حسابك.', leadersTitle:'أفضل المختبِرين', leadersSub:'مرتبون بعدد الاختبارات المؤكدة ثم النقاط.',
+    stepsTitle:'خطوات اختبار ناجح', stepsSub:'لتحصل على التأكيد والنقاط دون مشاكل:',
+    step1:'<b>انضم أولًا</b><br>ينضم بريدك لطلب الاختبار ويراه صاحب التطبيق.', step2:'<b>افتح رابط الاختبار</b><br>بعد إضافتك لقائمة المختبِرين، ثبّت التطبيق من الرابط الرسمي.', step3:'<b>جرّب بجدية</b><br>استخدم الميزات الأساسية واترك التطبيق مثبتًا طوال فترة الاختبار المطلوبة.', step4:'<b>اكسب نقاطك</b><br>يؤكد صاحب التطبيق اختبارك فتُضاف 10 نقاط لحسابك فورًا.',
+    footer:'تبادل المختبِرين — مجتمع مطوّرين يتبادلون اختبار التطبيقات بالنقاط. النقاط داخل المنصة فقط وليست مالًا.',
+    points:'⭐ {n} نقطة', hello:'أهلًا {name} — رصيدك {n} نقطة', daily:'حضورك اليومي: {total} من {max} يوم', dailyDone:' — سجلت حضور اليوم ✓',
+    checkinFull:'أكملت 14 يوم حضور 🎉', checkinDone:'حضور اليوم مسجل ✓', checkinBtn:'📅 تسجيل حضور اليوم (+1)',
+    marketEmpty:'لا تطبيقات في السوق بعد. كن أول من ينشر تطبيقه بعد التسجيل!', yourApp:'تطبيقك', manageTesters:'إدارة المختبِرين', openTest:'فتح رابط الاختبار', rejectedBefore:'رُفض طلبك سابقًا', rejoin:'الانضمام مجددًا', full:'اكتملت المقاعد', joinBtn:'الانضمام للاختبار (+10 عند التأكيد)',
+    byOwner:'بواسطة {name}', seatsOccupied:'المقاعد المشغولة: {occ} من {seats} — المتبقي {rem}',
+    myAppsLogin:'سجّل الدخول لترى تطبيقاتك ومختبِريها.', myAppsEmpty:'لم تنشر أي تطبيق بعد. انشر تطبيقك من القسم أعلاه.',
+    thTester:'المختبِر', thEmail:'البريد الإلكتروني', thStatus:'الحالة', thAction:'إجراء', thApp:'التطبيق', thOwner:'صاحبه', thTestLink:'رابط الاختبار', thConfirmed:'اختبارات مؤكدة', thPoints:'النقاط',
+    confirmTest:'تأكيد الاختبار', reject:'رفض', pressAgain:'اضغط مجددًا للتأكيد', noTesters:'لا مختبِرين بعد — تطبيقك ظاهر في السوق.', closeRefund:'إغلاق واسترداد المقاعد الفارغة',
+    myAppMeta:'المقاعد المشغولة {occ} من {seats} • المؤكدون {conf} • ', testLink:'رابط الاختبار',
+    myJoinsLogin:'سجّل الدخول لترى اختباراتك.', myJoinsEmpty:'لم تنضم لاختبار أي تطبيق بعد. تصفح السوق أعلاه واكسب نقاطًا.', openLink:'فتح الرابط',
+    ledgerLogin:'سجّل الدخول لترى سجل نقاطك.', ledgerEmpty:'لا حركات بعد.', leadersEmpty:'لا أعضاء بعد — كن أول مختبِر في القائمة!',
+    cost:'التكلفة: {cost} نقطة ({seats} مختبِر × 10)', costBalance:' — رصيدك الحالي {n} نقطة', costLogin:' — سجّل الدخول للنشر',
+    loginFirstPublish:'سجّل الدخول أولًا لنشر تطبيقك', loginFirstJoin:'سجّل الدخول أولًا للانضمام للاختبار', genericError:'حدث خطأ، حاول مرة أخرى',
+    armConfirm:'اضغط زر التأكيد مجددًا: سيحصل المختبِر على 10 نقاط', armReject:'اضغط زر الرفض مجددًا: سيتحرر المقعد لمختبِر آخر', armClose:'اضغط زر الإغلاق مجددًا: ستسترد نقاط المقاعد الفارغة',
+    stOpen:'مفتوح', stClosed:'مغلق', stPending:'بانتظار التأكيد', stConfirmed:'مؤكد ✓', stRejected:'مرفوض'
+  },
+  en: {
+    docTitle:'Tester Exchange — test other developers apps and get yours tested', logo1:'Tester', logo2:'Exchange',
+    navMarket:'App Market', navPublish:'Publish Your App', navMyApps:'My Apps', navMyJoins:'My Tests', navLedger:'Points Ledger', navLeaders:'Top Testers', logout:'Log Out',
+    heroTitle:'Test other developers apps… and get yours tested', heroText:'A fair points-based community where developers exchange app testing: every confirmed test earns you 10 points, and every tester you request for your app costs 10 points.',
+    badge1:'🎁 50 points when you sign up', badge2:'🧪 10 points per confirmed test', badge3:'📅 Daily check-in point for up to 14 days',
+    tabRegister:'Create Account', tabLogin:'Log In', name:'Name', namePh:'Your name or developer name', email:'Email', password:'Password', passwordLabel:'Password (at least 8 characters)',
+    regNote:'Use the Google account email you will test apps with, so app owners can see it and add it to their tester lists.', registerBtn:'Create account and get 50 points', loginBtn:'Log In',
+    howTitle:'How does the exchange work?', howList:'<li>Sign up and get <b>50 points</b> instantly.</li><li>Join an app test from the market, open the test link and actually try the app.</li><li>When the app owner confirms your test, you earn <b>10 points</b>.</li><li>Publish your app and choose how many testers you need: <b>10 points per tester</b> are deducted upfront, and empty seats are refunded when you close the app.</li><li>Check in daily and earn one point per day for up to <b>14 days</b>.</li>',
+    marketTitle:'App Market', marketSub:'Apps that need testers right now. Join a test to reveal its test link, and earn 10 points when the owner confirms you.',
+    publishTitle:'Publish Your App', publishSub:'10 points per requested tester are deducted upfront, and seats nobody took are refunded when you close the app.',
+    appTitleLabel:'App name', appTitlePh:'Example: Task Organizer', appDescLabel:'Short description and what to test', appDescPh:'Tell testers what to try and what to watch for', testUrlLabel:'Test link', seatsLabel:'Number of testers needed', publishBtn:'Publish app to the market',
+    myAppsTitle:'My Apps and Testers', myAppsSub:'See the email of every tester who joined your app. Add it to your store tester list, then confirm their test so they earn 10 points, or reject it to free the seat.',
+    myJoinsTitle:'My Tests', myJoinsSub:'Apps you joined to test and the status of each request.', ledgerTitle:'My Points Ledger', ledgerSub:'Every points movement on your account.', leadersTitle:'Top Testers', leadersSub:'Ranked by confirmed tests, then points.',
+    stepsTitle:'Steps for a successful test', stepsSub:'To get confirmed and earn your points smoothly:',
+    step1:'<b>Join first</b><br>Your email is attached to the test request for the app owner to see.', step2:'<b>Open the test link</b><br>Once added to the tester list, install the app from the official link.', step3:'<b>Test seriously</b><br>Use the core features and keep the app installed for the required testing period.', step4:'<b>Earn your points</b><br>The owner confirms your test and 10 points land in your account instantly.',
+    footer:'Tester Exchange — a developer community exchanging app testing for points. Points exist only inside the platform and are not money.',
+    points:'⭐ {n} points', hello:'Hello {name} — your balance is {n} points', daily:'Daily check-ins: {total} of {max} days', dailyDone:' — checked in today ✓',
+    checkinFull:'You completed 14 check-in days 🎉', checkinDone:'Checked in today ✓', checkinBtn:'📅 Check in today (+1)',
+    marketEmpty:'No apps in the market yet. Be the first to publish yours after signing up!', yourApp:'Your app', manageTesters:'Manage testers', openTest:'Open test link', rejectedBefore:'Your request was rejected before', rejoin:'Join again', full:'All seats taken', joinBtn:'Join this test (+10 when confirmed)',
+    byOwner:'By {name}', seatsOccupied:'Seats taken: {occ} of {seats} — {rem} left',
+    myAppsLogin:'Log in to see your apps and their testers.', myAppsEmpty:'You have not published any app yet. Publish yours in the section above.',
+    thTester:'Tester', thEmail:'Email', thStatus:'Status', thAction:'Action', thApp:'App', thOwner:'Owner', thTestLink:'Test link', thConfirmed:'Confirmed tests', thPoints:'Points',
+    confirmTest:'Confirm test', reject:'Reject', pressAgain:'Press again to confirm', noTesters:'No testers yet — your app is visible in the market.', closeRefund:'Close and refund empty seats',
+    myAppMeta:'Seats taken {occ} of {seats} • Confirmed {conf} • ', testLink:'Test link',
+    myJoinsLogin:'Log in to see your tests.', myJoinsEmpty:'You have not joined any app test yet. Browse the market above and earn points.', openLink:'Open link',
+    ledgerLogin:'Log in to see your points ledger.', ledgerEmpty:'No movements yet.', leadersEmpty:'No members yet — be the first tester on the list!',
+    cost:'Cost: {cost} points ({seats} testers × 10)', costBalance:' — your current balance is {n} points', costLogin:' — log in to publish',
+    loginFirstPublish:'Log in first to publish your app', loginFirstJoin:'Log in first to join a test', genericError:'Something went wrong, please try again',
+    armConfirm:'Press the confirm button again: the tester will receive 10 points', armReject:'Press the reject button again: the seat will free up for another tester', armClose:'Press the close button again: empty-seat points will be refunded',
+    stOpen:'Open', stClosed:'Closed', stPending:'Awaiting confirmation', stConfirmed:'Confirmed ✓', stRejected:'Rejected'
+  }
+};
+const SERVER_EN = {
+  'أهلًا بك! حصلت على 50 نقطة ترحيبية':'Welcome! You received 50 welcome points',
+  'تم تسجيل الدخول':'Logged in successfully', 'تم تسجيل الخروج':'Logged out',
+  'أحسنت! أضيفت نقطة حضور يومي':'Well done! A daily check-in point was added',
+  'سجلت حضورك اليوم مسبقًا، عد غدًا':'You already checked in today, come back tomorrow',
+  'أكملت 14 يوم حضور، انتهت نقاط الحضور اليومي':'You completed 14 check-in days; daily check-in points have ended',
+  'انضممت للاختبار. افتح رابط الاختبار وجرّب التطبيق، وستكسب 10 نقاط عند تأكيد صاحبه':'You joined the test. Open the test link and try the app; you will earn 10 points when the owner confirms you',
+  'تم التأكيد، وحصل المختبِر على 10 نقاط':'Confirmed — the tester received 10 points',
+  'رُفض الطلب وتحرر المقعد لمختبِر آخر':'Request rejected and the seat freed for another tester',
+  'أُغلق التطبيق، ولا مقاعد فارغة للاسترداد. الطلبات المعلقة ما زالت قابلة للتأكيد أو الرفض.':'App closed with no empty seats to refund. Pending requests can still be confirmed or rejected.',
+  'سجّل الدخول أولًا':'Log in first', 'أدخل اسمًا صحيحًا':'Enter a valid name', 'أدخل بريدًا إلكترونيًا صحيحًا':'Enter a valid email address',
+  'كلمة المرور يجب أن تكون 8 أحرف على الأقل':'Password must be at least 8 characters',
+  'هذا البريد مسجل مسبقًا، سجّل الدخول':'This email is already registered, log in instead',
+  'البريد أو كلمة المرور غير صحيحة':'Incorrect email or password', 'أدخل اسم التطبيق':'Enter the app name',
+  'عدد المختبِرين بين 1 و100':'Number of testers must be between 1 and 100',
+  'أدخل رابط اختبار صحيحًا يبدأ بـ https://':'Enter a valid test link starting with https://',
+  'رابط الاختبار يجب أن يبدأ بـ http أو https':'The test link must start with http or https',
+  'تطبيق غير صحيح':'Invalid app', 'التطبيق غير موجود':'App not found', 'لا يمكنك اختبار تطبيقك بنفسك':'You cannot test your own app',
+  'هذا التطبيق مغلق':'This app is closed', 'إما أنك منضم مسبقًا أو اكتملت مقاعد هذا التطبيق':'Either you already joined or all seats for this app are taken',
+  'قرار غير صحيح':'Invalid decision', 'لا يمكن تأكيد هذا الطلب (ربما عولج مسبقًا)':'This request cannot be confirmed (it may already be handled)',
+  'لا يمكن رفض هذا الطلب (ربما عولج مسبقًا)':'This request cannot be rejected (it may already be handled)',
+  'لا يمكن إغلاق هذا التطبيق (ربما أُغلق مسبقًا)':'This app cannot be closed (it may already be closed)',
+  'عملية غير معروفة':'Unknown operation', 'حدث خطأ في الخادم، حاول مرة أخرى':'A server error occurred, please try again',
+  'الطريقة غير مدعومة':'Method not supported', 'الطلب كبير جدًا':'Request too large',
+  'نقاط ترحيبية عند التسجيل':'Welcome points on sign-up', 'نقطة حضور يومي':'Daily check-in point',
+  'مكافأة تأكيد اختبار تطبيق':'Reward for a confirmed app test', 'استرداد نقاط المقاعد الفارغة عند إغلاق تطبيق':'Refund of empty-seat points on app close'
+};
+function trServer(msg) {
+  if (!msg || LANG === 'ar') return msg;
+  if (SERVER_EN[msg]) return SERVER_EN[msg];
+  let m;
+  if ((m = msg.match(/^نُشر تطبيقك في السوق وخصم (\d+) نقطة$/))) return 'Your app was published to the market and ' + m[1] + ' points were deducted';
+  if ((m = msg.match(/^أُغلق التطبيق واسترددت (\d+) نقطة عن المقاعد الفارغة\..*$/))) return 'App closed and ' + m[1] + ' points refunded for empty seats. Pending requests can still be confirmed or rejected.';
+  if ((m = msg.match(/^نقاطك لا تكفي: تحتاج (\d+) نقطة.*$/))) return 'Not enough points: you need ' + m[1] + ' points to publish this app';
+  if ((m = msg.match(/^نشر تطبيق: (.+) \((\d+) مختبِر × 10 نقاط\)$/))) return 'Published app: ' + m[1] + ' (' + m[2] + ' testers × 10 points)';
+  if (msg.startsWith('قاعدة البيانات غير مهيأة')) return 'The database is not configured yet. Connect Neon Postgres to the Vercel project and redeploy.';
+  return msg;
+}
+let LANG = 'ar';
+try { if (localStorage.getItem('te_lang') === 'en') LANG = 'en'; } catch {}
+const t = (k, v = {}) => { let s = (I18N[LANG] && I18N[LANG][k]) || I18N.ar[k] || k; for (const key in v) s = s.split('{' + key + '}').join(v[key]); return s; };
+const statusText = (s) => t({ open:'stOpen', closed:'stClosed', pending:'stPending', confirmed:'stConfirmed', rejected:'stRejected' }[s] || s);
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('docTitle');
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  $('langBtn').textContent = LANG === 'ar' ? '🌐 EN' : '🌐 العربية';
+}
+function setLang(lang) {
+  LANG = lang;
+  try { localStorage.setItem('te_lang', lang); } catch {}
+  applyLang(); render();
+}
 let S = { user:null, market:[], leaderboard:[], myApps:[], myJoins:[], ledger:[], daily:{total:0,today:false,max:14} };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const statusLabel = { open:'مفتوح', closed:'مغلق', pending:'بانتظار التأكيد', confirmed:'مؤكد ✓', rejected:'مرفوض' };
-const fmtDate = (d) => new Date(d).toLocaleDateString('ar', { year:'numeric', month:'short', day:'numeric' });
+const fmtDate = (d) => new Date(d).toLocaleDateString(LANG === 'ar' ? 'ar' : 'en-GB', { year:'numeric', month:'short', day:'numeric' });
 let toastTimer;
 function toast(msg, isError) {
-  const t = $('toast'); t.textContent = msg; t.className = 'show' + (isError ? ' error' : '');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', 4200);
+  const el = $('toast'); el.textContent = msg; el.className = 'show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.className = '', 4200);
 }
 async function api(action, data = {}) {
   const r = await fetch('/api', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action, ...data }) });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'حدث خطأ، حاول مرة أخرى');
+  if (!r.ok) throw new Error(j.error || t('genericError'));
   return j;
 }
 async function run(action, data, btn) {
@@ -187,9 +309,9 @@ async function run(action, data, btn) {
   try {
     const j = await api(action, data);
     S = j; render();
-    if (j.message) toast(j.message);
+    if (j.message) toast(trServer(j.message));
     return j;
-  } catch (e) { toast(e.message, true); throw e; }
+  } catch (e) { toast(trServer(e.message), true); throw e; }
   finally { if (btn) btn.disabled = false; }
 }
 function render() {
@@ -199,84 +321,85 @@ function render() {
   $('logoutBtn').classList.toggle('hidden', !user);
   $('pointsPill').classList.toggle('hidden', !user);
   if (user) {
-    $('pointsPill').textContent = '⭐ ' + user.points + ' نقطة';
-    $('hello').textContent = 'أهلًا ' + user.name + ' — رصيدك ' + user.points + ' نقطة';
+    $('pointsPill').textContent = t('points', { n:user.points });
+    $('hello').textContent = t('hello', { name:user.name, n:user.points });
     const d = S.daily;
-    $('dailyInfo').textContent = 'حضورك اليومي: ' + d.total + ' من ' + d.max + ' يوم' + (d.today ? ' — سجلت حضور اليوم ✓' : '');
+    $('dailyInfo').textContent = t('daily', { total:d.total, max:d.max }) + (d.today ? t('dailyDone') : '');
     $('checkinBtn').disabled = d.today || d.total >= d.max;
-    $('checkinBtn').textContent = d.total >= d.max ? 'أكملت 14 يوم حضور 🎉' : (d.today ? 'حضور اليوم مسجل ✓' : '📅 تسجيل حضور اليوم (+1)');
+    $('checkinBtn').textContent = d.total >= d.max ? t('checkinFull') : (d.today ? t('checkinDone') : t('checkinBtn'));
   }
   renderMarket(); renderMyApps(); renderMyJoins(); renderLedger(); renderLeaders(); updateCost();
 }
 function renderMarket() {
   const el = $('marketList');
-  if (!S.market.length) { el.innerHTML = '<div class="empty">لا تطبيقات في السوق بعد. كن أول من ينشر تطبيقه بعد التسجيل!</div>'; return; }
+  if (!S.market.length) { el.innerHTML = '<div class="empty">' + esc(t('marketEmpty')) + '</div>'; return; }
   el.innerHTML = S.market.map((a) => {
     const remaining = a.seats - a.occupied;
     const mine = S.user && a.owner_id === S.user.id;
     let action;
-    if (mine) action = '<span class="tag open">تطبيقك</span> <a href="#myapps">إدارة المختبِرين</a>';
+    if (mine) action = '<span class="tag open">' + esc(t('yourApp')) + '</span> <a href="#myapps">' + esc(t('manageTesters')) + '</a>';
     else if (a.my_status === 'pending' || a.my_status === 'confirmed')
-      action = '<span class="tag ' + a.my_status + '">' + statusLabel[a.my_status] + '</span> <a class="btn blue small" target="_blank" rel="noopener" href="' + esc(a.test_url) + '">فتح رابط الاختبار</a>';
+      action = '<span class="tag ' + a.my_status + '">' + esc(statusText(a.my_status)) + '</span> <a class="btn blue small" target="_blank" rel="noopener" href="' + esc(a.test_url) + '">' + esc(t('openTest')) + '</a>';
     else if (a.my_status === 'rejected' && remaining > 0)
-      action = '<span class="tag rejected">رُفض طلبك سابقًا</span> <button class="btn small" data-join="' + a.id + '">الانضمام مجددًا</button>';
-    else if (remaining <= 0) action = '<span class="tag closed">اكتملت المقاعد</span>';
-    else action = '<button class="btn small" data-join="' + a.id + '">الانضمام للاختبار (+10 عند التأكيد)</button>';
+      action = '<span class="tag rejected">' + esc(t('rejectedBefore')) + '</span> <button class="btn small" data-join="' + a.id + '">' + esc(t('rejoin')) + '</button>';
+    else if (remaining <= 0) action = '<span class="tag closed">' + esc(t('full')) + '</span>';
+    else action = '<button class="btn small" data-join="' + a.id + '">' + esc(t('joinBtn')) + '</button>';
     return '<article class="card app-card"><h3>' + esc(a.title) + '</h3>'
-      + '<div class="meta">بواسطة ' + esc(a.owner_name) + ' • ' + fmtDate(a.created_at) + '</div>'
+      + '<div class="meta">' + esc(t('byOwner', { name:a.owner_name })) + ' • ' + fmtDate(a.created_at) + '</div>'
       + (a.description ? '<p>' + esc(a.description) + '</p>' : '')
       + '<div class="progress"><i style="width:' + Math.min(100, a.occupied / a.seats * 100) + '%"></i></div>'
-      + '<div class="meta">المقاعد المشغولة: ' + a.occupied + ' من ' + a.seats + ' — المتبقي ' + remaining + '</div>'
+      + '<div class="meta">' + esc(t('seatsOccupied', { occ:a.occupied, seats:a.seats, rem:remaining })) + '</div>'
       + '<p style="margin:12px 0 0">' + action + '</p></article>';
   }).join('');
 }
 function renderMyApps() {
   const el = $('myAppsList');
-  if (!S.user) { el.innerHTML = '<div class="empty">سجّل الدخول لترى تطبيقاتك ومختبِريها.</div>'; return; }
-  if (!S.myApps.length) { el.innerHTML = '<div class="empty">لم تنشر أي تطبيق بعد. انشر تطبيقك من القسم أعلاه.</div>'; return; }
+  if (!S.user) { el.innerHTML = '<div class="empty">' + esc(t('myAppsLogin')) + '</div>'; return; }
+  if (!S.myApps.length) { el.innerHTML = '<div class="empty">' + esc(t('myAppsEmpty')) + '</div>'; return; }
   el.innerHTML = S.myApps.map((a) => {
-    const testers = a.testers.length ? '<table><thead><tr><th>المختبِر</th><th>البريد الإلكتروني</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody>'
-      + a.testers.map((t) => '<tr><td>' + esc(t.tester_name) + '</td><td class="email">' + esc(t.tester_email) + '</td>'
-        + '<td><span class="tag ' + t.status + '">' + statusLabel[t.status] + '</span></td>'
-        + '<td>' + (t.status === 'pending'
-            ? '<button class="btn small" data-confirm="' + t.id + '">تأكيد الاختبار</button> <button class="btn danger small" data-reject="' + t.id + '">رفض</button>'
+    const testers = a.testers.length ? '<table><thead><tr><th>' + esc(t('thTester')) + '</th><th>' + esc(t('thEmail')) + '</th><th>' + esc(t('thStatus')) + '</th><th>' + esc(t('thAction')) + '</th></tr></thead><tbody>'
+      + a.testers.map((x) => '<tr><td>' + esc(x.tester_name) + '</td><td class="email">' + esc(x.tester_email) + '</td>'
+        + '<td><span class="tag ' + x.status + '">' + esc(statusText(x.status)) + '</span></td>'
+        + '<td>' + (x.status === 'pending'
+            ? '<button class="btn small" data-confirm="' + x.id + '">' + esc(t('confirmTest')) + '</button> <button class="btn danger small" data-reject="' + x.id + '">' + esc(t('reject')) + '</button>'
             : '—') + '</td></tr>').join('') + '</tbody></table>'
-      : '<p class="meta">لا مختبِرين بعد — تطبيقك ظاهر في السوق.</p>';
+      : '<p class="meta">' + esc(t('noTesters')) + '</p>';
     return '<article class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between">'
-      + '<h3 style="margin:0">' + esc(a.title) + ' <span class="tag ' + a.status + '">' + statusLabel[a.status] + '</span></h3>'
-      + (a.status === 'open' ? '<button class="btn ghost small" data-close="' + a.id + '">إغلاق واسترداد المقاعد الفارغة</button>' : '') + '</div>'
-      + '<p class="meta">المقاعد المشغولة ' + a.occupied + ' من ' + a.seats + ' • المؤكدون ' + a.confirmed + ' • <a target="_blank" rel="noopener" href="' + esc(a.test_url) + '">رابط الاختبار</a></p>'
+      + '<h3 style="margin:0">' + esc(a.title) + ' <span class="tag ' + a.status + '">' + esc(statusText(a.status)) + '</span></h3>'
+      + (a.status === 'open' ? '<button class="btn ghost small" data-close="' + a.id + '">' + esc(t('closeRefund')) + '</button>' : '') + '</div>'
+      + '<p class="meta">' + esc(t('myAppMeta', { occ:a.occupied, seats:a.seats, conf:a.confirmed })) + '<a target="_blank" rel="noopener" href="' + esc(a.test_url) + '">' + esc(t('testLink')) + '</a></p>'
       + testers + '</article>';
   }).join('');
 }
 function renderMyJoins() {
   const el = $('myJoinsList');
-  if (!S.user) { el.innerHTML = '<div class="empty">سجّل الدخول لترى اختباراتك.</div>'; return; }
-  if (!S.myJoins.length) { el.innerHTML = '<div class="empty">لم تنضم لاختبار أي تطبيق بعد. تصفح السوق أعلاه واكسب نقاطًا.</div>'; return; }
-  el.innerHTML = '<div class="card"><table><thead><tr><th>التطبيق</th><th>صاحبه</th><th>الحالة</th><th>رابط الاختبار</th></tr></thead><tbody>'
+  if (!S.user) { el.innerHTML = '<div class="empty">' + esc(t('myJoinsLogin')) + '</div>'; return; }
+  if (!S.myJoins.length) { el.innerHTML = '<div class="empty">' + esc(t('myJoinsEmpty')) + '</div>'; return; }
+  el.innerHTML = '<div class="card"><table><thead><tr><th>' + esc(t('thApp')) + '</th><th>' + esc(t('thOwner')) + '</th><th>' + esc(t('thStatus')) + '</th><th>' + esc(t('thTestLink')) + '</th></tr></thead><tbody>'
     + S.myJoins.map((j) => '<tr><td>' + esc(j.title) + '</td><td>' + esc(j.owner_name) + '</td>'
-      + '<td><span class="tag ' + j.status + '">' + statusLabel[j.status] + '</span></td>'
-      + '<td><a target="_blank" rel="noopener" href="' + esc(j.test_url) + '">فتح الرابط</a></td></tr>').join('')
+      + '<td><span class="tag ' + j.status + '">' + esc(statusText(j.status)) + '</span></td>'
+      + '<td><a target="_blank" rel="noopener" href="' + esc(j.test_url) + '">' + esc(t('openLink')) + '</a></td></tr>').join('')
     + '</tbody></table></div>';
 }
 function renderLedger() {
   const el = $('ledgerList');
-  if (!S.user) { el.innerHTML = '<p class="meta">سجّل الدخول لترى سجل نقاطك.</p>'; return; }
-  if (!S.ledger.length) { el.innerHTML = '<p class="meta">لا حركات بعد.</p>'; return; }
-  el.innerHTML = '<table><tbody>' + S.ledger.map((l) => '<tr><td>' + esc(l.reason) + '<br><span class="meta">' + fmtDate(l.created_at) + '</span></td>'
+  if (!S.user) { el.innerHTML = '<p class="meta">' + esc(t('ledgerLogin')) + '</p>'; return; }
+  if (!S.ledger.length) { el.innerHTML = '<p class="meta">' + esc(t('ledgerEmpty')) + '</p>'; return; }
+  el.innerHTML = '<table><tbody>' + S.ledger.map((l) => '<tr><td>' + esc(trServer(l.reason)) + '<br><span class="meta">' + fmtDate(l.created_at) + '</span></td>'
     + '<td class="' + (l.amount >= 0 ? 'pos' : 'neg') + '">' + (l.amount >= 0 ? '+' : '') + l.amount + '</td></tr>').join('') + '</tbody></table>';
 }
 function renderLeaders() {
   const el = $('leadersList');
-  if (!S.leaderboard.length) { el.innerHTML = '<p class="meta">لا أعضاء بعد — كن أول مختبِر في القائمة!</p>'; return; }
-  el.innerHTML = '<table><thead><tr><th>#</th><th>المختبِر</th><th>اختبارات مؤكدة</th><th>النقاط</th></tr></thead><tbody>'
+  if (!S.leaderboard.length) { el.innerHTML = '<p class="meta">' + esc(t('leadersEmpty')) + '</p>'; return; }
+  el.innerHTML = '<table><thead><tr><th>#</th><th>' + esc(t('thTester')) + '</th><th>' + esc(t('thConfirmed')) + '</th><th>' + esc(t('thPoints')) + '</th></tr></thead><tbody>'
     + S.leaderboard.map((u, i) => '<tr><td>' + (i + 1) + '</td><td>' + esc(u.name) + '</td><td>' + u.confirmed_tests + '</td><td><b>' + u.points + '</b></td></tr>').join('')
     + '</tbody></table>';
 }
 function updateCost() {
   const seats = Number($('appSeats').value) || 0;
-  $('costInfo').textContent = 'التكلفة: ' + (seats * 10) + ' نقطة (' + seats + ' مختبِر × 10)' + (S.user ? ' — رصيدك الحالي ' + S.user.points + ' نقطة' : ' — سجّل الدخول للنشر');
+  $('costInfo').textContent = t('cost', { cost:seats * 10, seats }) + (S.user ? t('costBalance', { n:S.user.points }) : t('costLogin'));
 }
+$('langBtn').onclick = () => setLang(LANG === 'ar' ? 'en' : 'ar');
 $('tabRegister').onclick = () => { $('registerForm').classList.remove('hidden'); $('loginForm').classList.add('hidden'); $('tabRegister').classList.add('active'); $('tabLogin').classList.remove('active'); };
 $('tabLogin').onclick = () => { $('loginForm').classList.remove('hidden'); $('registerForm').classList.add('hidden'); $('tabLogin').classList.add('active'); $('tabRegister').classList.remove('active'); };
 $('registerForm').onsubmit = async (e) => { e.preventDefault(); try { await run('register', { name:$('regName').value, email:$('regEmail').value, password:$('regPass').value }, e.target.querySelector('button')); e.target.reset(); } catch {} };
@@ -286,25 +409,34 @@ $('checkinBtn').onclick = (e) => run('checkin', {}, e.target).catch(() => {});
 $('appSeats').oninput = updateCost;
 $('publishForm').onsubmit = async (e) => {
   e.preventDefault();
-  if (!S.user) { toast('سجّل الدخول أولًا لنشر تطبيقك', true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
+  if (!S.user) { toast(t('loginFirstPublish'), true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
   try { await run('publish', { title:$('appTitle').value, description:$('appDesc').value, testUrl:$('appUrl').value, seats:Number($('appSeats').value) }, e.target.querySelector('button')); e.target.reset(); $('appSeats').value = 5; updateCost(); } catch {}
 };
-function arm(btn, msg) {  if (btn.dataset.armed) return true;  btn.dataset.armed = '1';  btn.textContent = 'اضغط مجددًا للتأكيد';  toast(msg);  setTimeout(() => render(), 30000);  return false;}document.addEventListener('click', async (e) => {
+function arm(btn, msg) {
+  if (btn.dataset.armed) return true;
+  btn.dataset.armed = '1';
+  btn.textContent = t('pressAgain');
+  toast(msg);
+  setTimeout(() => render(), 30000);
+  return false;
+}
+document.addEventListener('click', async (e) => {
   const join = e.target.closest('[data-join]');
   const confirmBtn = e.target.closest('[data-confirm]');
   const rejectBtn = e.target.closest('[data-reject]');
   const closeBtn = e.target.closest('[data-close]');
   if (join) {
-    if (!S.user) { toast('سجّل الدخول أولًا للانضمام للاختبار', true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
+    if (!S.user) { toast(t('loginFirstJoin'), true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
     run('join', { appId:Number(join.dataset.join) }, join).catch(() => {});
   }
-  if (confirmBtn && arm(confirmBtn, 'اضغط زر التأكيد مجددًا: سيحصل المختبِر على 10 نقاط')) run('decide', { joinId:Number(confirmBtn.dataset.confirm), decision:'confirm' }, confirmBtn).catch(() => {});
-  if (rejectBtn && arm(rejectBtn, 'اضغط زر الرفض مجددًا: سيتحرر المقعد لمختبِر آخر')) run('decide', { joinId:Number(rejectBtn.dataset.reject), decision:'reject' }, rejectBtn).catch(() => {});
-  if (closeBtn && arm(closeBtn, 'اضغط زر الإغلاق مجددًا: ستسترد نقاط المقاعد الفارغة')) run('close', { appId:Number(closeBtn.dataset.close) }, closeBtn).catch(() => {});
+  if (confirmBtn && arm(confirmBtn, t('armConfirm'))) run('decide', { joinId:Number(confirmBtn.dataset.confirm), decision:'confirm' }, confirmBtn).catch(() => {});
+  if (rejectBtn && arm(rejectBtn, t('armReject'))) run('decide', { joinId:Number(rejectBtn.dataset.reject), decision:'reject' }, rejectBtn).catch(() => {});
+  if (closeBtn && arm(closeBtn, t('armClose'))) run('close', { appId:Number(closeBtn.dataset.close) }, closeBtn).catch(() => {});
 });
+applyLang();
 (async () => {
   try { S = await api('state'); render(); }
-  catch (e) { const b = $('errorBanner'); b.textContent = e.message; b.classList.remove('hidden'); render(); }
+  catch (e) { const b = $('errorBanner'); b.textContent = trServer(e.message); b.classList.remove('hidden'); render(); }
 })();
 </script>
 </body>
