@@ -289,7 +289,7 @@ $('publishForm').onsubmit = async (e) => {
   if (!S.user) { toast('سجّل الدخول أولًا لنشر تطبيقك', true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
   try { await run('publish', { title:$('appTitle').value, description:$('appDesc').value, testUrl:$('appUrl').value, seats:Number($('appSeats').value) }, e.target.querySelector('button')); e.target.reset(); $('appSeats').value = 5; updateCost(); } catch {}
 };
-document.addEventListener('click', async (e) => {
+function arm(btn, msg) {  if (btn.dataset.armed) return true;  btn.dataset.armed = '1';  btn.textContent = 'اضغط مجددًا للتأكيد';  toast(msg);  setTimeout(() => render(), 6000);  return false;}document.addEventListener('click', async (e) => {
   const join = e.target.closest('[data-join]');
   const confirmBtn = e.target.closest('[data-confirm]');
   const rejectBtn = e.target.closest('[data-reject]');
@@ -298,9 +298,9 @@ document.addEventListener('click', async (e) => {
     if (!S.user) { toast('سجّل الدخول أولًا للانضمام للاختبار', true); document.querySelector('#authSection').scrollIntoView({behavior:'smooth'}); return; }
     run('join', { appId:Number(join.dataset.join) }, join).catch(() => {});
   }
-  if (confirmBtn && confirm('تأكيد أن هذا المختبِر اختبر تطبيقك فعلًا؟ سيحصل على 10 نقاط.')) run('decide', { joinId:Number(confirmBtn.dataset.confirm), decision:'confirm' }, confirmBtn).catch(() => {});
-  if (rejectBtn && confirm('رفض هذا المختبِر؟ سيتحرر مقعده لمختبِر آخر.')) run('decide', { joinId:Number(rejectBtn.dataset.reject), decision:'reject' }, rejectBtn).catch(() => {});
-  if (closeBtn && confirm('إغلاق التطبيق؟ ستسترد 10 نقاط عن كل مقعد فارغ، وتبقى الطلبات المعلقة قابلة للتأكيد أو الرفض.')) run('close', { appId:Number(closeBtn.dataset.close) }, closeBtn).catch(() => {});
+  if (confirmBtn && arm(confirmBtn, 'اضغط زر التأكيد مجددًا: سيحصل المختبِر على 10 نقاط')) run('decide', { joinId:Number(confirmBtn.dataset.confirm), decision:'confirm' }, confirmBtn).catch(() => {});
+  if (rejectBtn && arm(rejectBtn, 'اضغط زر الرفض مجددًا: سيتحرر المقعد لمختبِر آخر')) run('decide', { joinId:Number(rejectBtn.dataset.reject), decision:'reject' }, rejectBtn).catch(() => {});
+  if (closeBtn && arm(closeBtn, 'اضغط زر الإغلاق مجددًا: ستسترد نقاط المقاعد الفارغة')) run('close', { appId:Number(closeBtn.dataset.close) }, closeBtn).catch(() => {});
 });
 (async () => {
   try { S = await api('state'); render(); }
