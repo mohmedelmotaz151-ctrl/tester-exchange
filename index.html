@@ -172,6 +172,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
       <div class="card">
         <div class="pkg-grid" id="pkgGrid"></div>
         <div class="note" data-i18n="buyNote">الدفع يدوي حاليًا: إنشاء الطلب ليس دفعًا مكتملًا. ادفع مبلغ الباقة للإدارة بالطريقة المتفق عليها، وستُضاف النقاط إلى حسابك بعد تأكيد الإدارة استلام الدفع. لا يوجد دفع فوري أو تلقائي.</div>
+        <p><a class="btn" style="background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/966533137140?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%B1%D8%A7%D8%A1%20%D9%86%D9%82%D8%A7%D8%B7%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D8%A8%D8%A7%D8%AF%D9%84%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A8%D9%90%D8%B1%D9%8A%D9%86" data-i18n="waPayBtn">💬 تواصل واتساب للدفع: 0533137140</a></p>
         <h3 data-i18n="myOrdersTitle">طلبات شرائي</h3>
         <div id="myOrdersList"></div>
       </div>
@@ -185,6 +186,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);backgr
           <label for="topupAmount" data-i18n="topupLabel">شحن المحفظة (ريال، بحد أدنى 25)</label>
           <input id="topupAmount" type="number" min="25" max="10000" step="1" value="50" required>
           <p class="meta" data-i18n="topupNote">الشحن يدوي: أنشئ الطلب ثم ادفع للإدارة، ويُضاف الرصيد بعد تأكيدها استلام الدفع.</p>
+          <p><a class="btn" style="background:#25d366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/966533137140?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B4%D8%AD%D9%86%20%D9%85%D8%AD%D9%81%D8%B8%D8%AA%D9%8A%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D8%A8%D8%A7%D8%AF%D9%84%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%A8%D9%90%D8%B1%D9%8A%D9%86" data-i18n="waPayBtn">💬 تواصل واتساب للدفع: 0533137140</a></p>
           <button class="btn blue" type="submit" data-i18n="topupBtn">إنشاء طلب شحن</button>
         </form>
         <div id="myWalletOrdersList"></div>
@@ -297,7 +299,7 @@ const I18N = {
     pkgPoints:'{n} نقطة', pkgPrice:'{n} ريال', buyBtn:'طلب شراء', myOrdersTitle:'طلبات شرائي', ordersEmpty:'لا طلبات شراء بعد.',
     walletTitle:'محفظتي', walletSub:'أرباحك من التطبيقات المدفوعة، وشحن الرصيد لنشر تطبيقات مدفوعة، وطلبات السحب.',
     walletBalance:'رصيد المحفظة', sarUnit:'ريال',
-    topupLabel:'شحن المحفظة (ريال، بحد أدنى 25)', topupNote:'الشحن يدوي: أنشئ الطلب ثم ادفع للإدارة، ويُضاف الرصيد بعد تأكيدها استلام الدفع.', topupBtn:'إنشاء طلب شحن',
+    topupLabel:'شحن المحفظة (ريال، بحد أدنى 25)', topupNote:'الشحن يدوي: أنشئ الطلب ثم ادفع للإدارة، ويُضاف الرصيد بعد تأكيدها استلام الدفع.', topupBtn:'إنشاء طلب شحن', waPayBtn:'💬 تواصل واتساب للدفع: 0533137140',
     myWalletOrdersTitle:'طلبات شحني', walletOrdersEmpty:'لا طلبات شحن بعد.',
     withdrawLabel:'طلب سحب (ريال، بحد أدنى 50)', withdrawMethodLabel:'وسيلة الاستلام', methodPaypal:'PayPal', methodBank:'تحويل بنكي (آيبان)', methodWallet:'محفظة إلكترونية',
     withdrawDetailsLabel:'بيانات الاستلام', withdrawDetailsPh:'بريد PayPal أو الآيبان أو رقم المحفظة',
@@ -354,7 +356,7 @@ const I18N = {
     pkgPoints:'{n} points', pkgPrice:'{n} SAR', buyBtn:'Order', myOrdersTitle:'My purchase orders', ordersEmpty:'No purchase orders yet.',
     walletTitle:'My Wallet', walletSub:'Your earnings from paid apps, balance top-ups for publishing paid apps, and withdrawal requests.',
     walletBalance:'Wallet balance', sarUnit:'SAR',
-    topupLabel:'Top up wallet (SAR, minimum 25)', topupNote:'Top-up is manual: create the order, pay the admin, and the balance is added after the admin confirms receiving payment.', topupBtn:'Create top-up order',
+    topupLabel:'Top up wallet (SAR, minimum 25)', topupNote:'Top-up is manual: create the order, pay the admin, and the balance is added after the admin confirms receiving payment.', topupBtn:'Create top-up order', waPayBtn:'💬 WhatsApp us to pay: 0533137140',
     myWalletOrdersTitle:'My top-up orders', walletOrdersEmpty:'No top-up orders yet.',
     withdrawLabel:'Withdrawal request (SAR, minimum 50)', withdrawMethodLabel:'Payout method', methodPaypal:'PayPal', methodBank:'Bank transfer (IBAN)', methodWallet:'E-wallet',
     withdrawDetailsLabel:'Payout details', withdrawDetailsPh:'PayPal email, IBAN, or wallet number',
