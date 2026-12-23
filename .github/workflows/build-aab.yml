@@ -31,6 +31,7 @@ jobs:
             echo "TE_KEYSTORE_PASSWORD=$PW" >> "$GITHUB_ENV"
             echo "TE_KEY_ALIAS=upload" >> "$GITHUB_ENV"
             echo "TE_KEY_PASSWORD=$PW" >> "$GITHUB_ENV"
+            echo "GENERATED_KEY=1" >> "$GITHUB_ENV"
           fi
       - name: Build signed AAB
         working-directory: android
@@ -42,7 +43,7 @@ jobs:
           name: Tester-Exchange-play-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@v4
-        if: ${{ secrets.TE_KEYSTORE_BASE64 == '' }}
+        if: env.GENERATED_KEY == '1'
         with:
           name: Tester-Exchange-signing-backup
           path: |
